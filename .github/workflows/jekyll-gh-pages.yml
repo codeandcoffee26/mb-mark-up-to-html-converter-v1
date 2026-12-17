@@ -27,6 +27,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir _site
+          cp *.html _site/
           cp markdown_to_html_converter.html _site/index.html
 
       - name: Setup Pages
