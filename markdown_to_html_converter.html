@@ -96,6 +96,36 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
 .presets button[aria-pressed="true"]{border-color:var(--accent-hi);background:var(--gold-soft)}
 .speed input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (max-width:640px){.counts{grid-template-columns:1fr 1fr}.speeds{grid-template-columns:1fr}}
+.cmp{width:min(1100px,96vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.cmp::backdrop{background:rgba(10,18,38,.6)}
+.cmp-in{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.cmp-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cmp-top h2{margin:0;font-size:1.25rem}
+.cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp-box{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cmp-box label{font-weight:600}
+.cmp-row{display:flex;gap:8px;flex-wrap:wrap}
+.cmp select,.cmp input[type=url]{height:34px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;padding:0 8px}
+.cmp input[type=url]{flex:1;min-width:0}
+.cmp textarea{flex:none;height:150px;border:1px solid var(--line);border-radius:6px;resize:vertical}
+.cmp-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#cmpStatus{color:var(--muted)}
+.cmp-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cmp-sum div{background:var(--panel);padding:10px;text-align:center;color:var(--muted)}
+.cmp-sum strong{display:block;font-size:1.7rem;color:var(--ink)}
+.cmp-out{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:10px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmp mark{background:var(--gold-soft);color:inherit;border-bottom:2px solid var(--gold)}
+@media (max-width:760px){.cmp-cols,.cmp-sum{grid-template-columns:1fr}}
+.tg-wrap{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.tg{border-collapse:collapse}
+.tg th,.tg td{border:1px solid var(--line);padding:0}
+.tg th{background:var(--bg);color:var(--muted);font-weight:600;padding:4px 8px;position:sticky;top:0}
+.tg th.rn{position:static;text-align:right}
+.tg td input{width:130px;border:0;padding:7px 8px;background:transparent;color:var(--ink);font:inherit}
+.tg td input:focus{outline:2px solid var(--gold);outline-offset:-2px}
+.cmp input[type=text]{height:34px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;padding:0 8px}
+.tg-out{height:170px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+#tgPaste{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -110,6 +140,8 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
     <input type="file" id="file" accept=".docx,.md,.markdown,.txt" hidden>
     <button id="btnSample" type="button">Load sample</button>
     <button id="btnClear" type="button">Clear</button>
+    <button id="btnTable" type="button">Table</button>
+    <button id="btnCompare" type="button">Compare</button>
     <button id="btnCopy" type="button" class="primary">Copy HTML</button>
     <button id="btnDownload" type="button" class="primary">Download .html</button>
   </div>
@@ -135,6 +167,79 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
     </div>
   </div>
 </section>
+
+<dialog id="cmpDlg" class="cmp" aria-labelledby="cmpTitle">
+  <div class="cmp-in">
+    <div class="cmp-top"><h2 id="cmpTitle">Compare two texts or pages</h2><button type="button" id="cmpClose">Close</button></div>
+    <div class="cmp-cols">
+      <div class="cmp-box">
+        <label for="cmpModeA">Text or page A</label>
+        <div class="cmp-row"><select id="cmpModeA"><option value="text">Paste text</option><option value="url">Web page URL</option></select><button type="button" id="cmpUse">Use my document</button></div>
+        <textarea id="cmpTextA" placeholder="Paste text here"></textarea>
+        <input type="url" id="cmpUrlA" placeholder="https://example.com/page" hidden>
+      </div>
+      <div class="cmp-box">
+        <label for="cmpModeB">Text or page B</label>
+        <div class="cmp-row"><select id="cmpModeB"><option value="text">Paste text</option><option value="url">Web page URL</option></select></div>
+        <textarea id="cmpTextB" placeholder="Paste text here"></textarea>
+        <input type="url" id="cmpUrlB" placeholder="https://example.com/page" hidden>
+      </div>
+    </div>
+    <div class="cmp-bar">
+      <label for="cmpMin">Minimum match</label>
+      <select id="cmpMin"><option value="3">3 words</option><option value="4" selected>4 words</option><option value="6">6 words</option><option value="8">8 words</option></select>
+      <button type="button" class="primary" id="cmpGo">Compare</button>
+      <span id="cmpStatus" role="status"></span>
+    </div>
+    <div id="cmpResult" hidden>
+      <div class="cmp-sum">
+        <div><strong id="cmpPA">0%</strong>of A found in B</div>
+        <div><strong id="cmpPB">0%</strong>of B found in A</div>
+        <div><strong id="cmpW">0</strong>matching words in A</div>
+      </div>
+      <p style="color:var(--muted)">Highlighted text appears in both. Plain text is different.</p>
+      <div class="cmp-cols"><div class="cmp-out" id="cmpOutA" tabindex="0"></div><div class="cmp-out" id="cmpOutB" tabindex="0"></div></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="tgDlg" class="cmp" aria-labelledby="tgTitle">
+  <div class="cmp-in">
+    <div class="cmp-top"><h2 id="tgTitle">HTML table generator</h2><button type="button" id="tgClose">Close</button></div>
+    <div class="cmp-row">
+      <button type="button" id="tgImport">Import CSV or Excel file</button>
+      <input type="file" id="tgFile" accept=".csv,.tsv,.txt,.xlsx" hidden>
+      <button type="button" id="tgPasteBtn">Paste table data</button>
+      <button type="button" id="tgExample">Load example</button>
+      <button type="button" id="tgNew">New table</button>
+    </div>
+    <div id="tgPaste">
+      <label for="tgPasteText">Paste cells copied from Excel or Google Sheets, or CSV text</label>
+      <textarea id="tgPasteText" style="width:100%;height:110px;margin-top:6px" placeholder="Name&#9;Score&#10;Ana&#9;90"></textarea>
+      <div class="cmp-row" style="margin-top:6px"><button type="button" class="primary" id="tgApply">Use this data</button><button type="button" id="tgPasteCancel">Cancel</button></div>
+    </div>
+    <div class="cmp-row">
+      <button type="button" id="tgRowAdd">Insert row below</button>
+      <button type="button" id="tgRowDel">Delete row</button>
+      <button type="button" id="tgColAdd">Insert column right</button>
+      <button type="button" id="tgColDel">Delete column</button>
+    </div>
+    <div class="tg-wrap"><table class="tg" id="tgGrid" aria-label="Table editor"></table></div>
+    <div class="cmp-bar">
+      <label><input type="checkbox" id="tgHead" checked> First row is a header</label>
+      <label><input type="checkbox" id="tgBorder"> Add border="1" (plain HTML)</label>
+      <label for="tgCap">Caption</label><input type="text" id="tgCap" placeholder="Optional">
+    </div>
+    <label for="tgOut" style="font-weight:600">HTML <span style="font-weight:400;color:var(--muted)">(no CSS, no style attributes; updates as you edit)</span></label>
+    <textarea id="tgOut" class="tg-out" readonly spellcheck="false"></textarea>
+    <div class="cmp-bar">
+      <button type="button" class="primary" id="tgCopy">Copy HTML</button>
+      <button type="button" id="tgAddDoc">Add to document as Markdown</button>
+      <button type="button" id="tgCsv">Download CSV</button>
+      <span id="tgStatus" role="status" style="color:var(--muted)"></span>
+    </div>
+  </div>
+</dialog>
 
 <main>
   <section class="pane" id="inPane" aria-labelledby="inLabel">
@@ -1287,6 +1392,260 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
     if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
     var k = e.key.toLowerCase(), f = { b: 'bold', i: 'italic', k: 'link' }[k];
     if (f) { e.preventDefault(); ACT[f](); }
+  });
+
+  /* ---------- Compare two texts or web pages ---------- */
+  var cmpDlg = $('cmpDlg');
+  function cmpSync(k) {
+    var url = $('cmpMode' + k).value === 'url';
+    $('cmpUrl' + k).hidden = !url;
+    $('cmpText' + k).hidden = url;
+    if (k === 'A') $('cmpUse').hidden = url;
+  }
+  ['A', 'B'].forEach(function (k) { $('cmpMode' + k).addEventListener('change', function () { cmpSync(k); }); });
+  $('btnCompare').addEventListener('click', function () { cmpDlg.showModal(); });
+  $('cmpClose').addEventListener('click', function () { cmpDlg.close(); });
+  $('cmpUse').addEventListener('click', function () { $('cmpTextA').value = statText; });
+
+  function pageText(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('script,style,noscript,nav,footer,header,aside,form,svg,iframe').forEach(function (n) { n.remove(); });
+    var root = doc.querySelector('article') || doc.querySelector('main') || doc.body;
+    return visibleText(root.innerHTML);
+  }
+  function fetchPage(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).catch(function () {
+      // Most sites block direct browser requests, so retry through a public relay.
+      return fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(url)).then(function (r) {
+        if (!r.ok) throw new Error('The page could not be loaded (' + r.status + ').');
+        return r.text();
+      });
+    }).then(pageText);
+  }
+  function getSide(k) {
+    if ($('cmpMode' + k).value === 'text') return Promise.resolve($('cmpText' + k).value);
+    var u = $('cmpUrl' + k).value.trim();
+    if (!/^https?:\/\//i.test(u)) return Promise.reject(new Error('Enter a full web address starting with http:// or https:// for ' + k + '.'));
+    return fetchPage(u);
+  }
+  function words(t) {
+    return (t.match(/\S+/g) || []).map(function (w) { return { raw: w, key: w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '') }; })
+      .filter(function (w) { return w.key; });
+  }
+  function grams(w, n) {
+    var out = [];
+    for (var i = 0; i + n <= w.length; i++) out.push(w.slice(i, i + n).map(function (x) { return x.key; }).join(' '));
+    return out;
+  }
+  function markAgainst(w, other, n) {
+    var set = {}, hit = new Array(w.length).fill(false), count = 0;
+    grams(other, n).forEach(function (g) { set[g] = 1; });
+    grams(w, n).forEach(function (g, i) {
+      if (set[g]) for (var j = i; j < i + n; j++) hit[j] = true;
+    });
+    hit.forEach(function (h) { if (h) count++; });
+    return { hit: hit, count: count };
+  }
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function paint(w, hit) {
+    var out = '', open = false;
+    w.forEach(function (x, i) {
+      if (hit[i] && !open) { out += '<mark>'; open = true; }
+      if (!hit[i] && open) { out = out.replace(/ $/, '') + '</mark> '; open = false; }
+      out += esc(x.raw) + ' ';
+    });
+    return out + (open ? '</mark>' : '');
+  }
+  $('cmpGo').addEventListener('click', function () {
+    var status = $('cmpStatus'), n = +$('cmpMin').value;
+    status.textContent = 'Comparing…';
+    $('cmpResult').hidden = true;
+    Promise.all([getSide('A'), getSide('B')]).then(function (t) {
+      var a = words(t[0]), b = words(t[1]);
+      if (!a.length || !b.length) throw new Error('Both sides need some text to compare.');
+      var ma = markAgainst(a, b, n), mb = markAgainst(b, a, n);
+      $('cmpPA').textContent = Math.round(ma.count / a.length * 100) + '%';
+      $('cmpPB').textContent = Math.round(mb.count / b.length * 100) + '%';
+      $('cmpW').textContent = ma.count.toLocaleString();
+      $('cmpOutA').innerHTML = paint(a, ma.hit);
+      $('cmpOutB').innerHTML = paint(b, mb.hit);
+      $('cmpResult').hidden = false;
+      status.textContent = a.length.toLocaleString() + ' words in A, ' + b.length.toLocaleString() + ' words in B.';
+    }).catch(function (e) {
+      status.textContent = e && e.message ? e.message : 'The page could not be loaded. Paste its text instead.';
+    });
+  });
+
+  /* ---------- HTML table generator ---------- */
+  var tgDlg = $('tgDlg'), tgData = [['', '', ''], ['', '', ''], ['', '', '']], tgAt = [0, 0];
+  var TG_MAX_ROWS = 1000, TG_MAX_COLS = 50;
+  function tesc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function tgStatus(m) { $('tgStatus').textContent = m || ''; }
+  function colName(i) { var n = ''; for (i++; i > 0; i = Math.floor((i - 1) / 26)) n = String.fromCharCode(65 + (i - 1) % 26) + n; return n; }
+
+  function parseDelim(text) {
+    text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var first = text.split('\n')[0], d = '\t';
+    if (first.indexOf('\t') < 0) d = (first.split(';').length > first.split(',').length) ? ';' : ',';
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch;
+      } else if (ch === '"' && cell === '') q = true;
+      else if (ch === d) { row.push(cell); cell = ''; }
+      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    row.push(cell); rows.push(row);
+    while (rows.length > 1 && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') rows.pop();
+    return rows;
+  }
+  function normalize(rows) {
+    var cut = rows.length > TG_MAX_ROWS || rows.some(function (r) { return r.length > TG_MAX_COLS; });
+    rows = rows.slice(0, TG_MAX_ROWS);
+    var w = Math.min(TG_MAX_COLS, Math.max(1, Math.max.apply(null, rows.map(function (r) { return r.length; }))));
+    if (cut) tgStatus('Large table trimmed to ' + TG_MAX_ROWS + ' rows and ' + TG_MAX_COLS + ' columns.');
+    return rows.map(function (r) { r = r.slice(0, w); while (r.length < w) r.push(''); return r; });
+  }
+
+  function tgRender(fr, fc) {
+    var h = '<tr><th class="rn"></th>';
+    tgData[0].forEach(function (_, c) { h += '<th scope="col">' + colName(c) + '</th>'; });
+    h += '</tr>';
+    tgData.forEach(function (row, r) {
+      h += '<tr><th class="rn" scope="row">' + (r + 1) + '</th>';
+      row.forEach(function (v, c) {
+        h += '<td><input data-r="' + r + '" data-c="' + c + '" aria-label="Row ' + (r + 1) + ', column ' + colName(c) + '" value="' + tesc(v).replace(/"/g, '&quot;') + '"></td>';
+      });
+      h += '</tr>';
+    });
+    $('tgGrid').innerHTML = h;
+    if (fr !== undefined) { var el = $('tgGrid').querySelector('[data-r="' + fr + '"][data-c="' + fc + '"]'); if (el) el.focus(); }
+    tgOutput();
+  }
+  function tgHtml() {
+    var rows = tgData, head = $('tgHead').checked, cap = $('tgCap').value.trim();
+    function tr(tag, r) { return '    <tr>\n' + r.map(function (v) { return '      <' + tag + '>' + tesc(v).replace(/\n/g, '<br>') + '</' + tag + '>\n'; }).join('') + '    </tr>\n'; }
+    var out = '<table' + ($('tgBorder').checked ? ' border="1"' : '') + '>\n';
+    if (cap) out += '  <caption>' + tesc(cap) + '</caption>\n';
+    if (head) {
+      out += '  <thead>\n' + tr('th', rows[0]) + '  </thead>\n';
+      if (rows.length > 1) out += '  <tbody>\n' + rows.slice(1).map(function (r) { return tr('td', r); }).join('') + '  </tbody>\n';
+    } else out += '  <tbody>\n' + rows.map(function (r) { return tr('td', r); }).join('') + '  </tbody>\n';
+    return out + '</table>\n';
+  }
+  function tgOutput() { $('tgOut').value = tgHtml(); }
+  function tgSet(rows) { tgData = normalize(rows); tgAt = [0, 0]; tgRender(); }
+
+  $('tgGrid').addEventListener('input', function (e) {
+    var t = e.target; if (t.dataset.r === undefined) return;
+    tgData[+t.dataset.r][+t.dataset.c] = t.value; tgOutput();
+  });
+  $('tgGrid').addEventListener('focusin', function (e) { var t = e.target; if (t.dataset.r !== undefined) tgAt = [+t.dataset.r, +t.dataset.c]; });
+  $('tgGrid').addEventListener('paste', function (e) {
+    var t = e.target, txt = (e.clipboardData || window.clipboardData).getData('text');
+    if (t.dataset.r === undefined || !/[\t\n]/.test(txt.replace(/\n$/, ''))) return;
+    e.preventDefault();
+    var r0 = +t.dataset.r, c0 = +t.dataset.c, rows = parseDelim(txt);
+    rows.forEach(function (row, i) {
+      while (tgData.length <= r0 + i && tgData.length < TG_MAX_ROWS) tgData.push(tgData[0].map(function () { return ''; }));
+      if (!tgData[r0 + i]) return;
+      row.forEach(function (v, j) {
+        if (c0 + j >= TG_MAX_COLS) return;
+        tgData.forEach(function (r) { while (r.length <= c0 + j) r.push(''); });
+        tgData[r0 + i][c0 + j] = v;
+      });
+    });
+    tgRender(r0, c0);
+  });
+  ['tgHead', 'tgBorder', 'tgCap'].forEach(function (id) { $(id).addEventListener('input', tgOutput); });
+
+  $('btnTable').addEventListener('click', function () { tgDlg.showModal(); tgRender(); });
+  $('tgClose').addEventListener('click', function () { tgDlg.close(); });
+  $('tgRowAdd').addEventListener('click', function () {
+    if (tgData.length >= TG_MAX_ROWS) return;
+    tgData.splice(tgAt[0] + 1, 0, tgData[0].map(function () { return ''; })); tgRender(tgAt[0] + 1, tgAt[1]);
+  });
+  $('tgRowDel').addEventListener('click', function () {
+    if (tgData.length < 2) return tgStatus('A table needs at least one row.');
+    tgData.splice(tgAt[0], 1); tgAt[0] = Math.min(tgAt[0], tgData.length - 1); tgRender(tgAt[0], tgAt[1]);
+  });
+  $('tgColAdd').addEventListener('click', function () {
+    if (tgData[0].length >= TG_MAX_COLS) return;
+    tgData.forEach(function (r) { r.splice(tgAt[1] + 1, 0, ''); }); tgRender(tgAt[0], tgAt[1] + 1);
+  });
+  $('tgColDel').addEventListener('click', function () {
+    if (tgData[0].length < 2) return tgStatus('A table needs at least one column.');
+    tgData.forEach(function (r) { r.splice(tgAt[1], 1); }); tgAt[1] = Math.min(tgAt[1], tgData[0].length - 1); tgRender(tgAt[0], tgAt[1]);
+  });
+  $('tgNew').addEventListener('click', function () { tgStatus(''); tgSet([['', '', ''], ['', '', ''], ['', '', '']]); });
+  $('tgExample').addEventListener('click', function () {
+    tgStatus(''); tgSet([['Product', 'Price', 'In stock'], ['Notebook', '3.50', 'Yes'], ['Pen', '1.20', 'Yes'], ['Backpack', '24.00', 'No']]);
+  });
+  $('tgPasteBtn').addEventListener('click', function () { $('tgPaste').style.display = 'block'; $('tgPasteText').focus(); });
+  $('tgPasteCancel').addEventListener('click', function () { $('tgPaste').style.display = 'none'; });
+  $('tgApply').addEventListener('click', function () {
+    var t = $('tgPasteText').value;
+    if (!t.trim()) return tgStatus('Paste some table data first.');
+    tgStatus(''); tgSet(parseDelim(t)); $('tgPaste').style.display = 'none'; $('tgPasteText').value = '';
+  });
+
+  async function readXlsx(buf) {
+    var zip = readZip(buf), names = Object.keys(zip.files);
+    var sheet = zip.files['xl/worksheets/sheet1.xml'] ? 'xl/worksheets/sheet1.xml'
+      : names.filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); }).sort()[0];
+    if (!sheet) throw new Error('No worksheet found in this Excel file.');
+    var shared = [], sx = await zipText(zip, 'xl/sharedStrings.xml');
+    if (sx) Array.prototype.forEach.call(parseXml(sx).getElementsByTagName('si'), function (si) {
+      shared.push(Array.prototype.map.call(si.getElementsByTagName('t'), function (t) { return t.textContent; }).join(''));
+    });
+    var rows = [];
+    Array.prototype.forEach.call(parseXml(await zipText(zip, sheet)).getElementsByTagName('c'), function (c) {
+      var m = /^([A-Z]+)(\d+)$/.exec(c.getAttribute('r') || ''); if (!m) return;
+      var col = 0; m[1].split('').forEach(function (ch) { col = col * 26 + ch.charCodeAt(0) - 64; });
+      var r = +m[2] - 1, t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0], val = '';
+      if (t === 'inlineStr') val = Array.prototype.map.call(c.getElementsByTagName('t'), function (x) { return x.textContent; }).join('');
+      else if (v) val = t === 's' ? (shared[+v.textContent] || '') : v.textContent;
+      if (r >= TG_MAX_ROWS || col > TG_MAX_COLS) return;
+      while (rows.length <= r) rows.push([]);
+      rows[r][col - 1] = val;
+    });
+    return rows.map(function (r) { return Array.from(r, function (v) { return v === undefined ? '' : v; }); });
+  }
+  $('tgImport').addEventListener('click', function () { $('tgFile').click(); });
+  $('tgFile').addEventListener('change', async function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    try {
+      tgStatus('Reading ' + f.name + '…');
+      var ext = f.name.split('.').pop().toLowerCase(), rows;
+      if (ext === 'xls') throw new Error('Old .xls files are not supported. Save the file as .xlsx or CSV first.');
+      if (ext === 'xlsx') rows = await readXlsx(await f.arrayBuffer());
+      else rows = parseDelim(await f.text());
+      if (!rows.length) throw new Error('No data found in this file.');
+      tgStatus(''); tgSet(rows);
+      if (!$('tgStatus').textContent) tgStatus('Imported ' + f.name + '.');
+    } catch (e) { tgStatus(e.message || 'Could not read this file.'); }
+  });
+
+  $('tgCopy').addEventListener('click', function () {
+    var o = $('tgOut'); o.select();
+    var done = function () { tgStatus('HTML copied.'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(o.value).then(done, function () { document.execCommand('copy'); done(); });
+    else { document.execCommand('copy'); done(); }
+  });
+  $('tgAddDoc').addEventListener('click', function () {
+    var cl = function (v) { return v.replace(/\n/g, ' ').replace(/\|/g, '\\|'); };
+    var lines = tgData.map(function (r) { return '| ' + r.map(cl).join(' | ') + ' |'; });
+    lines.splice(1, 0, '| ' + tgData[0].map(function () { return '---'; }).join(' | ') + ' |');
+    input.value = (input.value.replace(/\s+$/, '') + '\n\n' + lines.join('\n') + '\n').replace(/^\n+/, '');
+    input.dispatchEvent(new Event('input')); tgDlg.close();
+  });
+  $('tgCsv').addEventListener('click', function () {
+    var csv = tgData.map(function (r) { return r.map(function (v) { return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv' })); a.download = 'table.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });
 
   // First load: a random sample from either style (the style dropdown follows it)
