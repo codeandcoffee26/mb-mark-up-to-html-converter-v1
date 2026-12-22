@@ -1063,7 +1063,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
   var input = $('input'), code = $('code'), preview = $('preview');
   var optFull = $('optFull'), optBreaks = $('optBreaks'), optStyle = $('optStyle'), optIndex = $('optIndex');
   var optFmt = $('optFmt'), optLinks = $('optLinks'), optListP = $('optListP'), optAuto = $('optAuto');
-  // Wealth Insight style: each block is indented on its own lines, with a spacer paragraph around headings
+  // WI style: each block is indented on its own lines, with a spacer paragraph around headings
   function wealthFormat(html) {
     var tpl = document.createElement('template'); tpl.innerHTML = html;
     var SP = '<p>\n    &nbsp;\n</p>', items = [], out = [];
@@ -1083,7 +1083,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
     });
     return out.join('\n');
   }
-// Wealth Insight input: plain text pasted from Word/Docs. Each line becomes its own paragraph,
+// WI input: plain text pasted from Word/Docs. Each line becomes its own paragraph,
   // and a short standalone line without end punctuation becomes a heading.
   function wealthPrep(t) {
     var L = t.replace(/\r\n?/g, '\n').split('\n').map(function (l) { return l.trim() ? l : ''; }), out = [], fence = false, last = -1;
