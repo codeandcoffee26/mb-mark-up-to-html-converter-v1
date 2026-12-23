@@ -215,7 +215,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
     </div>
     <div id="tgPaste">
       <label for="tgPasteText">Paste cells copied from Excel or Google Sheets, or CSV text</label>
-      <textarea id="tgPasteText" style="width:100%;height:110px;margin-top:6px" placeholder="Name&#9;Score&#10;Ana&#9;90"></textarea>
+      <textarea id="tgPasteText" style="width:100%;height:110px;margin-top:6px" placeholder="Lorem&#9;Ipsum&#10;Dolor&#9;Amet"></textarea>
       <div class="cmp-row" style="margin-top:6px"><button type="button" class="primary" id="tgApply">Use this data</button><button type="button" id="tgPasteCancel">Cancel</button></div>
     </div>
     <div class="cmp-row">
@@ -245,7 +245,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
   <section class="pane" id="inPane" aria-labelledby="inLabel">
     <div class="pane-head"><h2 id="inLabel">Your document</h2><span class="meta" id="inMeta">0 characters</span></div>
     <div class="opts">
-      <label>Output style <select id="optStyle"><option value="std">Standard</option><option value="wealth">Wealth Insight</option></select></label>
+      <label>Output style <select id="optStyle"><option value="std">Standard</option><option value="wealth">WI</option></select></label>
       <label><input type="checkbox" id="optFmt" checked> Keep bold &amp; italic</label>
       <label><input type="checkbox" id="optLinks" checked> Keep links</label>
       <label><input type="checkbox" id="optListP"> Wrap list items in &lt;p&gt;</label>
@@ -312,102 +312,89 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
 
   /* ---------- Sample ---------- */
   var SAMPLE = [
-    '# Project update',
-    '',
-    'Welcome! This is a **bold** statement, some *italic* text, ~~strikethrough~~, and `inline code`.',
-    'Visit [Example](https://example.com "Example site") or https://example.org for more.',
-    '',
-    '## Task list',
-    '',
-    '- Write the draft',
-    '- Review with the team',
-    '  - Collect feedback',
-    '  - Apply edits',
-    '- Publish',
-    '',
-    '### Steps to ship',
-    '',
-    '1. Build the release',
-    '2. Run the tests',
-    '3. Deploy',
-    '',
-    '## Comparison table',
-    '',
-    '| Plan | Price | Seats |',
-    '|:-----|------:|:-----:|',
-    '| Free | $0 | 1 |',
-    '| Team | $12 | 10 |',
-    '| Business | $30 | **Unlimited** |',
-    '',
-    '> Good design is as little design as possible.',
-    '> It is *honest*, too.',
-    '',
+    '# Lorem ipsum dolor', '',
+    'Lorem ipsum dolor sit amet, **consectetur** adipiscing elit, *sed do eiusmod* tempor, ~~incididunt~~ ut labore et `dolore magna`.',
+    'Visit [Lorem Ipsum](https://example.com \"Lorem site\") or https://example.org for more.', '',
+    '## Dolor sit amet', '',
+    '- Lorem ipsum dolor',
+    '- Consectetur adipiscing elit',
+    '  - Sed do eiusmod tempor',
+    '  - Incididunt ut labore',
+    '- Et dolore magna', '',
+    '### Ut enim ad minim', '',
+    '1. Lorem ipsum dolor sit amet',
+    '2. Consectetur adipiscing elit',
+    '3. Sed do eiusmod tempor', '',
+    '## Quis nostrud', '',
+    '| Lorem | Ipsum | Dolor |',
+    '|:------|------:|:-----:|',
+    '| Amet | 10 | 1 |',
+    '| Elit | 20 | 5 |',
+    '| Tempor | 30 | **Magna** |', '',
+    '> Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    '> Sed do *eiusmod* tempor incididunt.', '',
     '```js',
-    'function greet(name) {',
-    '  return "Hello, " + name + "!";',
+    'function lorem(ipsum) {',
+    '  return \"Dolor \" + ipsum + \"!\";',
     '}',
-    '```',
-    '',
-    'Pasted from a document? Start with the right account <h2>',
-    '',
-    'A line that ends with a marker such as <h1> or <h2> becomes a heading of that size.',
-    '',
-    '---',
-    '',
-    'Unsafe input is neutralized: <script>alert("xss")<\/script> and [click me](javascript:alert(1)) are made harmless.'
+    '```', '',
+    'Lorem ipsum dolor sit amet consectetur <h2>', '',
+    'Duis aute irure dolor in reprehenderit <h1> or <h2> in voluptate velit esse.', '',
+    '---', '',
+    'Excepteur sint occaecat: <script>alert(\"xss\")<\/script> and [lorem ipsum](javascript:alert(1)) are made harmless.'
   ].join('\n');
 
   var STD_SAMPLES = [SAMPLE, [
-    '# Weekly team update', '',
-    'Here is where the **team** stands this week. Items marked *urgent* need a reply by Friday.', '',
-    '## Highlights', '',
-    '- Onboarding flow shipped to all users',
-    '- Support backlog down by ~~40~~ 55%',
-    '  - Most tickets now close in one reply',
-    '- New pricing page in review', '',
-    '## Status', '',
-    '| Project | Owner | Status |', '|---|---|---|',
-    '| Onboarding | Ana | Done |', '| Pricing page | Ben | In review |', '| Help center | Carla | Planned |', '',
-    'Full notes are in the [team wiki](https://example.com/wiki).'
+    '# Lorem ipsum dolor sit', '',
+    'Lorem ipsum dolor sit amet, **consectetur** adipiscing elit. Sed do *eiusmod* tempor incididunt ut labore.', '',
+    '## Ut enim ad minim', '',
+    '- Lorem ipsum dolor sit amet',
+    '- Consectetur adipiscing ~~elit~~ sed',
+    '  - Do eiusmod tempor incididunt',
+    '- Ut labore et dolore magna', '',
+    '## Quis nostrud', '',
+    '| Lorem | Ipsum | Dolor |', '|---|---|---|',
+    '| Amet | Elit | Sed |', '| Tempor | Magna | Aliqua |', '| Ullamco | Laboris | Nisi |', '',
+    'Duis aute irure dolor in [lorem ipsum](https://example.com/lorem).'
   ].join('\n'), [
-    '## Quick tomato pasta', '',
-    '> Ready in 20 minutes and uses one pot.', '',
-    '### Ingredients', '',
-    '- 250 g pasta', '- 2 cups chopped tomatoes', '- 3 cloves garlic', '- Olive oil, salt and basil', '',
-    '### Steps', '',
-    '1. Boil the pasta in salted water until just tender.',
-    '2. Fry the garlic in olive oil, then add the tomatoes.',
-    '3. Simmer for 10 minutes and toss with the pasta.',
-    '4. Finish with fresh basil.', '',
-    'Tip: save a cup of pasta water to loosen the sauce.', '',
+    '## Lorem ipsum dolor', '',
+    '> Sed ut perspiciatis unde omnis iste natus error.', '',
+    '### Lorem', '',
+    '- Lorem ipsum dolor', '- Sit amet consectetur', '- Adipiscing elit sed', '- Do eiusmod tempor', '',
+    '### Ipsum', '',
+    '1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    '2. Sed do eiusmod tempor incididunt ut labore.',
+    '3. Ut enim ad minim veniam, quis nostrud.',
+    '4. Duis aute irure dolor in reprehenderit.', '',
+    'Nemo enim ipsam voluptatem quia voluptas sit aspernatur.', '',
     '---', '',
-    'Reheat gently with `a splash of water`.'
+    'Neque porro quisquam `est qui dolorem` ipsum.'
   ].join('\n')];
 
   var WEALTH_SAMPLES = [[
-    '## Investment strategy', '',
-    'Near-term market focus will center on the December policy meetings of both the Bangko Sentral ng Pilipinas (BSP) and the US Federal Reserve.', '',
-    'Local fixed income: A shift to a neutral duration stance may be considered, as the BSP signals a more accommodative monetary policy outlook, while remaining mindful of inflation risks. Intermediate-term bonds, particularly the belly of the yield curve, may be favored.', '',
-    'Local equities: Maintaining an underweight allocation relative to fixed income may be considered amid weak domestic fundamentals and subdued foreign investor participation. A defensive positioning in consumer staples and logistics may be preferred.', '',
-    'Peso: Modest appreciation is expected, supported by lower oil prices and continued BSP foreign exchange intervention.'
+    '## Lorem ipsum dolor', '',
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', '',
+    'Lorem ipsum: Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.', '',
+    'Dolor sit amet: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.', '',
+    'Consectetur: Sunt in culpa qui officia deserunt mollit anim id est laborum, supported by sed ut perspiciatis unde omnis iste natus.'
   ].join('\n'), [
-    'Global equities were mixed this week as investors weighed central bank commentary against a steady stream of earnings reports.', '',
-    'Bond yields edged lower, and the US dollar traded within a narrow range ahead of the next policy decisions.', '',
-    '## Equities: Selective opportunities', '',
-    'Defensive sectors held up better than cyclicals, while technology names remained sensitive to interest rate expectations. Investors may consider staggered entries rather than large single purchases.', '',
-    '## Fixed income: Carry still matters', '',
-    'Yields remain attractive relative to recent years. High-quality issuers may offer a reasonable balance between income and price stability.', '',
-    '## Our take', '',
-    'A diversified allocation across asset classes remains appropriate while policy direction is still uncertain. Investors are advised to review their risk profile before making any changes.'
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.', '',
+    'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.', '',
+    '## Lorem ipsum: Dolor sit amet', '',
+    'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa.', '',
+    '## Consectetur: Adipiscing elit', '',
+    'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.', '',
+    '## Sed do eiusmod', '',
+    'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos.'
   ].join('\n'), [
-    'Emerging market currencies traded mostly sideways this week as investors waited for fresh data on inflation and growth.',
-    'Oil prices eased slightly, which may help limit price pressures in the near term.', '',
-    'Currency: Range-bound with a mild bias', '',
-    'Seasonal inflows such as remittances may offer some support to the local currency, while global rate expectations continue to cap gains.', '',
-    'Portfolio considerations', '',
-    'Investors may consider keeping a portion of their holdings in short-dated instruments to preserve flexibility. Longer-term goals are best served by staying diversified.', '',
-    'Our take', '',
-    'Patience remains key. We continue to favor a balanced approach until clearer signals emerge on policy direction.'
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.', '',
+    'Lorem ipsum: Dolor sit amet with a mild consectetur', '',
+    'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore, while eu fugiat nulla pariatur continues to cap excepteur.', '',
+    'Adipiscing elit sed', '',
+    'Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.', '',
+    'Eiusmod tempor', '',
+    'Nemo enim ipsam voluptatem quia voluptas sit aspernatur. Neque porro quisquam est qui dolorem ipsum quia dolor sit amet.'
   ].join('\n')];
 
   function pick(list, not) {
@@ -1581,7 +1568,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
   });
   $('tgNew').addEventListener('click', function () { tgStatus(''); tgSet([['', '', ''], ['', '', ''], ['', '', '']]); });
   $('tgExample').addEventListener('click', function () {
-    tgStatus(''); tgSet([['Product', 'Price', 'In stock'], ['Notebook', '3.50', 'Yes'], ['Pen', '1.20', 'Yes'], ['Backpack', '24.00', 'No']]);
+    tgStatus(''); tgSet([['Lorem', 'Ipsum', 'Dolor'], ['Sit amet', '10.50', 'Yes'], ['Consectetur', '20.00', 'Yes'], ['Adipiscing', '30.25', 'No']]);
   });
   $('tgPasteBtn').addEventListener('click', function () { $('tgPaste').style.display = 'block'; $('tgPasteText').focus(); });
   $('tgPasteCancel').addEventListener('click', function () { $('tgPaste').style.display = 'none'; });
