@@ -6,57 +6,126 @@
 <title>Document to HTML Converter</title>
 <style>
 :root{
-  --bg:#eef1f4; --panel:#ffffff; --ink:#1b2430; --muted:#5d6b7c; --line:#d5dbe3;
-  --accent:#0f6e6e; --accent-ink:#ffffff; --accent-soft:#dcf0ee; --code:#101820; --code-ink:#d7e3ee;
-  --shadow:0 1px 2px rgba(20,30,45,.06),0 8px 24px rgba(20,30,45,.06);
+  --navy:#0a2358; --navy-2:#12337a; --gold:#c9a227; --gold-soft:#f6efd6;
+  --bg:#f3f5f9; --panel:#ffffff; --ink:#14213d; --muted:#5b677d; --line:#dbe0ea;
+  --accent:#0a2358; --accent-ink:#ffffff; --accent-hi:#c9a227;
+  --code:#0a1630; --code-ink:#d9e3f5;
+  --shadow:0 1px 2px rgba(10,35,88,.06),0 8px 24px rgba(10,35,88,.08);
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0f141b; --panel:#171e28; --ink:#e6ebf2; --muted:#93a1b3; --line:#2a3544;
-    --accent:#4cc2b8; --accent-ink:#06201d; --accent-soft:#17332f; --code:#0a0e14; --code-ink:#cfe0ee;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);}
+  :root{--bg:#0a1226; --panel:#111c38; --ink:#e8edf8; --muted:#9aa7c2; --line:#24325a;
+    --accent:#d4ae35; --accent-ink:#0a1226; --accent-hi:#d4ae35; --gold-soft:#2a2610;
+    --code:#070d1c; --code-ink:#d9e3f5;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);}
 }
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   display:flex;flex-direction:column;min-height:100vh}
-header{padding:18px clamp(16px,3vw,32px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
-h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
-header p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);margin-bottom:20px;
+  padding:18px clamp(16px,3vw,32px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+h1{font-size:1.3rem;margin:0;letter-spacing:-.01em;font-weight:700}
+h1::before{content:"";display:inline-block;width:10px;height:22px;background:var(--gold);margin-right:10px;vertical-align:-4px;border-radius:2px}
+header p{margin:3px 0 0;color:#c4cee6;font-size:.9rem}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);
   padding:8px 14px;border-radius:8px;cursor:pointer;transition:background .15s,border-color .15s,transform .05s}
-button:hover{border-color:var(--accent)}
+button:hover{border-color:var(--accent-hi)}
 button:active{transform:translateY(1px)}
-button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-button.primary:hover{filter:brightness(1.08)}
-button:focus-visible,textarea:focus-visible,.tab:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+header button:hover{background:rgba(255,255,255,.1);border-color:#fff}
+header button.primary{background:var(--gold);color:#0a1226;border-color:var(--gold)}
+header button.primary:hover{filter:brightness(1.08);background:var(--gold)}
+button:focus-visible,textarea:focus-visible,.tab:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 clamp(16px,3vw,32px) 24px;min-height:0}
 @media (max-width:860px){main{grid-template-columns:1fr}}
-.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+.pane{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:12px;box-shadow:var(--shadow);
   display:flex;flex-direction:column;min-height:480px;overflow:hidden}
+@media (prefers-color-scheme:dark){.pane{border-top-color:var(--gold)}}
 .pane-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);min-height:52px}
-.pane-head h2{font-size:1rem;margin:0}
+.pane-head h2{font-size:1rem;margin:0;color:var(--navy)}
+@media (prefers-color-scheme:dark){.pane-head h2{color:var(--ink)}}
 .meta{color:var(--muted);font-size:.82rem}
 .opts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
 .opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
-.opts input{accent-color:var(--accent);width:16px;height:16px}
+.opts input{accent-color:var(--navy);width:16px;height:16px}
+@media (prefers-color-scheme:dark){.opts input{accent-color:var(--gold)}}
 textarea{flex:1;width:100%;border:0;resize:none;padding:14px;background:transparent;color:var(--ink);
   font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:340px;tab-size:2}
 .tabs{display:flex;gap:4px;background:var(--bg);padding:3px;border-radius:9px}
 .tab{border:0;background:transparent;padding:6px 14px;border-radius:7px;color:var(--muted)}
-.tab[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+@media (prefers-color-scheme:dark){.tab[aria-selected="true"]{background:var(--gold);color:#0a1226}}
 .view{flex:1;display:none;min-height:0}
 .view.on{display:flex}
 iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
 #code{background:var(--code);color:var(--code-ink)}
-.pane.drag{outline:3px dashed var(--accent);outline-offset:-6px}
-.hint{padding:8px 14px;color:var(--muted);font-size:.85rem;border-bottom:1px solid var(--line)}
-select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);
+.pane.drag{outline:3px dashed var(--gold);outline-offset:-6px}
+.hint{padding:8px 14px;color:var(--muted);font-size:.85rem;border-bottom:1px solid var(--line);background:var(--gold-soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;border:1px solid var(--gold);
   padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.opts select{height:30px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;padding:0 6px;max-width:100%}
+.opts select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tb{display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
+.tb button{min-width:32px;height:32px;padding:0 8px;border:0;background:transparent;border-radius:6px;font-weight:600}
+.tb button:hover{background:var(--line)}
+.tb select{height:32px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;padding:0 6px}
+.tb .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.dlg{display:none;gap:8px;padding:8px;border-bottom:1px solid var(--line);background:var(--gold-soft)}
+.dlg.show{display:flex;flex-wrap:wrap}
+.dlg input{flex:1;min-width:140px;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);padding:0 10px;font:inherit}
+.dlg button{padding:0 14px;height:34px}
+.chars{display:none;flex-wrap:wrap;gap:3px;padding:8px;border-bottom:1px solid var(--line)}
+.chars.show{display:flex}
+.chars button{min-width:34px;height:34px;padding:0;font-size:1rem;font-weight:400}
+.tb select:focus-visible,.dlg input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stats{margin:0 clamp(16px,3vw,32px) 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.stat{background:var(--panel);padding:14px 10px;text-align:center}
+.stat span{display:block;font-size:.85rem;font-weight:600;color:var(--muted)}
+.stat strong{display:block;font-size:2rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.stat small{display:block;color:var(--muted)}
+.speeds{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;padding:12px 16px;border-top:1px solid var(--line)}
+.speed label{display:block;font-weight:600}
+.speed input{width:100%;accent-color:var(--accent)}
+.presets{display:flex;gap:6px}
+.presets button{flex:1;padding:4px 8px;font-size:.85rem}
+.presets button[aria-pressed="true"]{border-color:var(--accent-hi);background:var(--gold-soft)}
+.speed input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){.counts{grid-template-columns:1fr 1fr}.speeds{grid-template-columns:1fr}}
+.cmp{width:min(1100px,96vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.cmp::backdrop{background:rgba(10,18,38,.6)}
+.cmp-in{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.cmp-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cmp-top h2{margin:0;font-size:1.25rem}
+.cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp-box{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cmp-box label{font-weight:600}
+.cmp-row{display:flex;gap:8px;flex-wrap:wrap}
+.cmp select,.cmp input[type=url]{height:34px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;padding:0 8px}
+.cmp input[type=url]{flex:1;min-width:0}
+.cmp textarea{flex:none;height:150px;border:1px solid var(--line);border-radius:6px;resize:vertical}
+.cmp-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#cmpStatus{color:var(--muted)}
+.cmp-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cmp-sum div{background:var(--panel);padding:10px;text-align:center;color:var(--muted)}
+.cmp-sum strong{display:block;font-size:1.7rem;color:var(--ink)}
+.cmp-out{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:10px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmp mark{background:var(--gold-soft);color:inherit;border-bottom:2px solid var(--gold)}
+@media (max-width:760px){.cmp-cols,.cmp-sum{grid-template-columns:1fr}}
+.tg-wrap{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.tg{border-collapse:collapse}
+.tg th,.tg td{border:1px solid var(--line);padding:0}
+.tg th{background:var(--bg);color:var(--muted);font-weight:600;padding:4px 8px;position:sticky;top:0}
+.tg th.rn{position:static;text-align:right}
+.tg td input{width:130px;border:0;padding:7px 8px;background:transparent;color:var(--ink);font:inherit}
+.tg td input:focus{outline:2px solid var(--gold);outline-offset:-2px}
+.cmp input[type=text]{height:34px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;padding:0 8px}
+.tg-out{height:170px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+#tgPaste{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -64,39 +133,158 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
 <header>
   <div>
     <h1>Document to HTML converter</h1>
-    <p>Paste text or Markdown. Get simple, CSS-free, sanitized HTML you can copy or download.</p>
+    <p>Paste text or Markdown, or upload a Word file. Get simple, CSS-free, sanitized HTML.</p>
   </div>
   <div class="actions">
     <button id="btnUpload" type="button">Upload file</button>
     <input type="file" id="file" accept=".docx,.md,.markdown,.txt" hidden>
     <button id="btnSample" type="button">Load sample</button>
     <button id="btnClear" type="button">Clear</button>
+    <button id="btnTable" type="button">Table</button>
+    <button id="btnCompare" type="button">Compare</button>
     <button id="btnCopy" type="button" class="primary">Copy HTML</button>
     <button id="btnDownload" type="button" class="primary">Download .html</button>
   </div>
 </header>
 
+<section class="stats" aria-label="Reading time and counts">
+  <div class="counts">
+    <div class="stat"><span>Read aloud time</span><strong id="stAloud">0</strong><small id="stAloudUnit">mins:secs</small></div>
+    <div class="stat"><span>Reading time</span><strong id="stRead">0</strong><small id="stReadUnit">mins:secs</small></div>
+    <div class="stat"><span>Words</span><strong id="stWords">0</strong><small id="stWordsUnit">in your document</small></div>
+    <div class="stat"><span>Characters</span><strong id="stChars">0</strong><small id="stCharsUnit">including spaces</small></div>
+  </div>
+  <div class="speeds">
+    <div class="speed">
+      <label for="wpmAloud">Read aloud speed: <output id="wpmAloudOut">183</output> WPM</label>
+      <input type="range" id="wpmAloud" min="80" max="300" value="183">
+      <div class="presets" data-for="wpmAloud"><button type="button" data-v="130" aria-pressed="false">Slow</button><button type="button" data-v="183" aria-pressed="true">Average</button><button type="button" data-v="230" aria-pressed="false">Fast</button></div>
+    </div>
+    <div class="speed">
+      <label for="wpmRead">Silent reading speed: <output id="wpmReadOut">238</output> WPM</label>
+      <input type="range" id="wpmRead" min="100" max="800" value="238">
+      <div class="presets" data-for="wpmRead"><button type="button" data-v="150" aria-pressed="false">Slow</button><button type="button" data-v="238" aria-pressed="true">Average</button><button type="button" data-v="400" aria-pressed="false">Fast</button></div>
+    </div>
+  </div>
+</section>
+
+<dialog id="cmpDlg" class="cmp" aria-labelledby="cmpTitle">
+  <div class="cmp-in">
+    <div class="cmp-top"><h2 id="cmpTitle">Compare two texts or pages</h2><button type="button" id="cmpClose">Close</button></div>
+    <div class="cmp-cols">
+      <div class="cmp-box">
+        <label for="cmpModeA">Text or page A</label>
+        <div class="cmp-row"><select id="cmpModeA"><option value="text">Paste text</option><option value="url">Web page URL</option></select><button type="button" id="cmpUse">Use my document</button></div>
+        <textarea id="cmpTextA" placeholder="Paste text here"></textarea>
+        <input type="url" id="cmpUrlA" placeholder="https://example.com/page" hidden>
+      </div>
+      <div class="cmp-box">
+        <label for="cmpModeB">Text or page B</label>
+        <div class="cmp-row"><select id="cmpModeB"><option value="text">Paste text</option><option value="url">Web page URL</option></select></div>
+        <textarea id="cmpTextB" placeholder="Paste text here"></textarea>
+        <input type="url" id="cmpUrlB" placeholder="https://example.com/page" hidden>
+      </div>
+    </div>
+    <div class="cmp-bar">
+      <label for="cmpMin">Minimum match</label>
+      <select id="cmpMin"><option value="3">3 words</option><option value="4" selected>4 words</option><option value="6">6 words</option><option value="8">8 words</option></select>
+      <button type="button" class="primary" id="cmpGo">Compare</button>
+      <span id="cmpStatus" role="status"></span>
+    </div>
+    <div id="cmpResult" hidden>
+      <div class="cmp-sum">
+        <div><strong id="cmpPA">0%</strong>of A found in B</div>
+        <div><strong id="cmpPB">0%</strong>of B found in A</div>
+        <div><strong id="cmpW">0</strong>matching words in A</div>
+      </div>
+      <p style="color:var(--muted)">Highlighted text appears in both. Plain text is different.</p>
+      <div class="cmp-cols"><div class="cmp-out" id="cmpOutA" tabindex="0"></div><div class="cmp-out" id="cmpOutB" tabindex="0"></div></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="tgDlg" class="cmp" aria-labelledby="tgTitle">
+  <div class="cmp-in">
+    <div class="cmp-top"><h2 id="tgTitle">HTML table generator</h2><button type="button" id="tgClose">Close</button></div>
+    <div class="cmp-row">
+      <button type="button" id="tgImport">Import CSV or Excel file</button>
+      <input type="file" id="tgFile" accept=".csv,.tsv,.txt,.xlsx" hidden>
+      <button type="button" id="tgPasteBtn">Paste table data</button>
+      <button type="button" id="tgExample">Load example</button>
+      <button type="button" id="tgNew">New table</button>
+    </div>
+    <div id="tgPaste">
+      <label for="tgPasteText">Paste cells copied from Excel or Google Sheets, or CSV text</label>
+      <textarea id="tgPasteText" style="width:100%;height:110px;margin-top:6px" placeholder="Lorem&#9;Ipsum&#10;Dolor&#9;Amet"></textarea>
+      <div class="cmp-row" style="margin-top:6px"><button type="button" class="primary" id="tgApply">Use this data</button><button type="button" id="tgPasteCancel">Cancel</button></div>
+    </div>
+    <div class="cmp-row">
+      <button type="button" id="tgRowAdd">Insert row below</button>
+      <button type="button" id="tgRowDel">Delete row</button>
+      <button type="button" id="tgColAdd">Insert column right</button>
+      <button type="button" id="tgColDel">Delete column</button>
+    </div>
+    <div class="tg-wrap"><table class="tg" id="tgGrid" aria-label="Table editor"></table></div>
+    <div class="cmp-bar">
+      <label><input type="checkbox" id="tgHead" checked> First row is a header</label>
+      <label><input type="checkbox" id="tgBorder"> Add border="1" (plain HTML)</label>
+      <label for="tgCap">Caption</label><input type="text" id="tgCap" placeholder="Optional">
+    </div>
+    <label for="tgOut" style="font-weight:600">HTML <span style="font-weight:400;color:var(--muted)">(no CSS, no style attributes; updates as you edit)</span></label>
+    <textarea id="tgOut" class="tg-out" readonly spellcheck="false"></textarea>
+    <div class="cmp-bar">
+      <button type="button" class="primary" id="tgCopy">Copy HTML</button>
+      <button type="button" id="tgAddDoc">Add to document as Markdown</button>
+      <button type="button" id="tgCsv">Download CSV</button>
+      <span id="tgStatus" role="status" style="color:var(--muted)"></span>
+    </div>
+  </div>
+</dialog>
+
 <main>
   <section class="pane" id="inPane" aria-labelledby="inLabel">
     <div class="pane-head"><h2 id="inLabel">Your document</h2><span class="meta" id="inMeta">0 characters</span></div>
     <div class="opts">
-      <label>Output style
-        <select id="preset" aria-label="Output style">
-          <option value="standard">Standard (keep bold, italic, links)</option>
-          <option value="promo">Promo terms (plain text lists)</option>
-        </select>
-      </label>
-    </div>
-    <div class="opts">
+      <label>Output style <select id="optStyle"><option value="std">Standard</option><option value="wealth">WI</option></select></label>
       <label><input type="checkbox" id="optFmt" checked> Keep bold &amp; italic</label>
       <label><input type="checkbox" id="optLinks" checked> Keep links</label>
       <label><input type="checkbox" id="optListP"> Wrap list items in &lt;p&gt;</label>
       <label><input type="checkbox" id="optAuto"> Auto-link plain URLs</label>
-      <label><input type="checkbox" id="optTblIndent"> Indent table code</label>
+      <label><input type="checkbox" id="optIndex"> Add index of headings (linked)</label>
       <label><input type="checkbox" id="optFull"> Full HTML page (no CSS)</label>
       <label><input type="checkbox" id="optBreaks"> Match pasted spacing (line breaks, indents, blank lines)</label>
     </div>
-    <div class="hint">Upload or drop a .docx, .md or .txt file. Bold, italic, links, lists and tables are kept.</div>
+    <div class="hint">Upload or drop a .docx, .md or .txt file. Bold, italic, links, lists and tables are kept. Use the toolbar (or Ctrl/Cmd+B, I, K) to format; it writes the Markdown for you.</div>
+    <div class="tb" id="toolbar" role="toolbar" aria-label="Formatting">
+      <select id="blk" aria-label="Block style" title="Block style"><option value="p">Paragraph</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="h4">Heading 4</option></select>
+      <span class="sep"></span>
+      <button type="button" data-act="bold" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+      <button type="button" data-act="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+      <button type="button" data-act="strike" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+      <button type="button" data-act="code" title="Inline code" aria-label="Inline code">&lt;/&gt;</button>
+      <span class="sep"></span>
+      <button type="button" data-act="ul" title="Bulleted list" aria-label="Bulleted list">&bull;&equiv;</button>
+      <button type="button" data-act="ol" title="Numbered list" aria-label="Numbered list">1.&equiv;</button>
+      <button type="button" data-act="outdent" title="Decrease indent" aria-label="Decrease indent">&#8647;</button>
+      <button type="button" data-act="indent" title="Increase indent" aria-label="Increase indent">&#8649;</button>
+      <span class="sep"></span>
+      <button type="button" data-act="link" title="Link (Ctrl+K)" aria-label="Insert link">&#128279;</button>
+      <button type="button" data-act="img" title="Image" aria-label="Insert image">&#128444;</button>
+      <button type="button" data-act="quote" title="Block quote" aria-label="Block quote">&#10077;</button>
+      <button type="button" data-act="table" title="Table" aria-label="Insert table">&#9638;</button>
+      <button type="button" data-act="codeblock" title="Code block" aria-label="Code block">{ }</button>
+      <button type="button" data-act="hr" title="Horizontal line" aria-label="Horizontal line">&mdash;</button>
+      <button type="button" data-act="chars" title="Special characters" aria-label="Special characters">&Omega;</button>
+      <span class="sep"></span>
+      <button type="button" data-act="undo" title="Undo" aria-label="Undo">&#8630;</button>
+      <button type="button" data-act="redo" title="Redo" aria-label="Redo">&#8631;</button>
+    </div>
+    <div class="dlg" id="dlg">
+      <input id="dlgIn" type="text" aria-label="URL">
+      <input id="dlgAlt" type="text" placeholder="Alt text (optional)" aria-label="Alt text" hidden>
+      <button type="button" id="dlgOk">Insert</button><button type="button" id="dlgNo">Cancel</button>
+    </div>
+    <div class="chars" id="chars"></div>
     <textarea id="input" spellcheck="false" aria-labelledby="inLabel" placeholder="Paste Markdown, plain text, or document content here..."></textarea>
   </section>
 
@@ -124,53 +312,101 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
 
   /* ---------- Sample ---------- */
   var SAMPLE = [
-    '# Project update',
-    '',
-    'Welcome! This is a **bold** statement, some *italic* text, ~~strikethrough~~, and `inline code`.',
-    'Visit [Example](https://example.com "Example site") or https://example.org for more.',
-    '',
-    '## Task list',
-    '',
-    '- Write the draft',
-    '- Review with the team',
-    '  - Collect feedback',
-    '  - Apply edits',
-    '- Publish',
-    '',
-    '### Steps to ship',
-    '',
-    '1. Build the release',
-    '2. Run the tests',
-    '3. Deploy',
-    '',
-    '## Comparison table',
-    '',
-    '| Plan | Price | Seats |',
-    '|:-----|------:|:-----:|',
-    '| Free | $0 | 1 |',
-    '| Team | $12 | 10 |',
-    '| Business | $30 | **Unlimited** |',
-    '',
-    '> Good design is as little design as possible.',
-    '> It is *honest*, too.',
-    '',
+    '# Lorem ipsum dolor', '',
+    'Lorem ipsum dolor sit amet, **consectetur** adipiscing elit, *sed do eiusmod* tempor, ~~incididunt~~ ut labore et `dolore magna`.',
+    'Visit [Lorem Ipsum](https://example.com \"Lorem site\") or https://example.org for more.', '',
+    '## Dolor sit amet', '',
+    '- Lorem ipsum dolor',
+    '- Consectetur adipiscing elit',
+    '  - Sed do eiusmod tempor',
+    '  - Incididunt ut labore',
+    '- Et dolore magna', '',
+    '### Ut enim ad minim', '',
+    '1. Lorem ipsum dolor sit amet',
+    '2. Consectetur adipiscing elit',
+    '3. Sed do eiusmod tempor', '',
+    '## Quis nostrud', '',
+    '| Lorem | Ipsum | Dolor |',
+    '|:------|------:|:-----:|',
+    '| Amet | 10 | 1 |',
+    '| Elit | 20 | 5 |',
+    '| Tempor | 30 | **Magna** |', '',
+    '> Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    '> Sed do *eiusmod* tempor incididunt.', '',
     '```js',
-    'function greet(name) {',
-    '  return "Hello, " + name + "!";',
+    'function lorem(ipsum) {',
+    '  return \"Dolor \" + ipsum + \"!\";',
     '}',
-    '```',
-    '',
-    'Pasted from a document? Start with the right account <h2>',
-    '',
-    'A line that ends with a marker such as <h1> or <h2> becomes a heading of that size.',
-    '',
-    '---',
-    '',
-    'Unsafe input is neutralized: <script>alert("xss")<\/script> and [click me](javascript:alert(1)) are made harmless.'
+    '```', '',
+    'Lorem ipsum dolor sit amet consectetur <h2>', '',
+    'Duis aute irure dolor in reprehenderit <h1> or <h2> in voluptate velit esse.', '',
+    '---', '',
+    'Excepteur sint occaecat: <script>alert(\"xss\")<\/script> and [lorem ipsum](javascript:alert(1)) are made harmless.'
   ].join('\n');
 
+  var STD_SAMPLES = [SAMPLE, [
+    '# Lorem ipsum dolor sit', '',
+    'Lorem ipsum dolor sit amet, **consectetur** adipiscing elit. Sed do *eiusmod* tempor incididunt ut labore.', '',
+    '## Ut enim ad minim', '',
+    '- Lorem ipsum dolor sit amet',
+    '- Consectetur adipiscing ~~elit~~ sed',
+    '  - Do eiusmod tempor incididunt',
+    '- Ut labore et dolore magna', '',
+    '## Quis nostrud', '',
+    '| Lorem | Ipsum | Dolor |', '|---|---|---|',
+    '| Amet | Elit | Sed |', '| Tempor | Magna | Aliqua |', '| Ullamco | Laboris | Nisi |', '',
+    'Duis aute irure dolor in [lorem ipsum](https://example.com/lorem).'
+  ].join('\n'), [
+    '## Lorem ipsum dolor', '',
+    '> Sed ut perspiciatis unde omnis iste natus error.', '',
+    '### Lorem', '',
+    '- Lorem ipsum dolor', '- Sit amet consectetur', '- Adipiscing elit sed', '- Do eiusmod tempor', '',
+    '### Ipsum', '',
+    '1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    '2. Sed do eiusmod tempor incididunt ut labore.',
+    '3. Ut enim ad minim veniam, quis nostrud.',
+    '4. Duis aute irure dolor in reprehenderit.', '',
+    'Nemo enim ipsam voluptatem quia voluptas sit aspernatur.', '',
+    '---', '',
+    'Neque porro quisquam `est qui dolorem` ipsum.'
+  ].join('\n')];
+
+  var WEALTH_SAMPLES = [[
+    '## Lorem ipsum dolor', '',
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', '',
+    'Lorem ipsum: Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.', '',
+    'Dolor sit amet: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.', '',
+    'Consectetur: Sunt in culpa qui officia deserunt mollit anim id est laborum, supported by sed ut perspiciatis unde omnis iste natus.'
+  ].join('\n'), [
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.', '',
+    'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.', '',
+    '## Lorem ipsum: Dolor sit amet', '',
+    'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa.', '',
+    '## Consectetur: Adipiscing elit', '',
+    'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.', '',
+    '## Sed do eiusmod', '',
+    'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos.'
+  ].join('\n'), [
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.', '',
+    'Lorem ipsum: Dolor sit amet with a mild consectetur', '',
+    'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore, while eu fugiat nulla pariatur continues to cap excepteur.', '',
+    'Adipiscing elit sed', '',
+    'Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.', '',
+    'Eiusmod tempor', '',
+    'Nemo enim ipsam voluptatem quia voluptas sit aspernatur. Neque porro quisquam est qui dolorem ipsum quia dolor sit amet.'
+  ].join('\n')];
+
+  function pick(list, not) {
+    var x, i = 0;
+    do { x = list[Math.floor(Math.random() * list.length)]; } while (x === not && list.length > 1 && ++i < 20);
+    return x;
+  }
+  function listFor(style) { return style === 'wealth' ? WEALTH_SAMPLES : STD_SAMPLES; }
+  function isSample(v) { return STD_SAMPLES.indexOf(v) > -1 || WEALTH_SAMPLES.indexOf(v) > -1; }
+
   // Output settings (read from the checkboxes before every conversion)
-  var cfg = { fmt: true, links: true, listP: false, autoLink: false, tableIndent: false };
+  var cfg = { fmt: true, links: true, listP: false, autoLink: false };
 
   /* ---------- Sanitizing helpers ---------- */
   function esc(s) {
@@ -293,40 +529,51 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
       RE.list.test(l) || isTableStart(lines, i);
   }
 
-  function parseTable(lines, i) {
-    var head = splitRow(lines[i]), ind = cfg.tableIndent, rows = [];
-    function cell(tag, txt) { return '<' + tag + '>' + inline(txt, false) + '</' + tag + '>'; }
-    function row(cells, tag, pad) {
-      if (!ind) return '<tr>' + cells.map(function (c) { return cell(tag, c); }).join('') + '</tr>';
-      return pad + '<tr>\n' + cells.map(function (c) { return pad + '  ' + cell(tag, c); }).join('\n') + '\n' + pad + '</tr>';
+  // list kinds: 'ul' bullets, '1' numbers, 'a' letters, 'i' roman numerals
+  var ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
+  function markerWord(mk) { return mk.replace(/[.)\\]/g, '').toLowerCase(); }
+  function kindOf(mk, lines, idx) {
+    if (/^[-*+]$/.test(mk)) return 'ul';
+    if (/^\d/.test(mk)) return '1';
+    var w = markerWord(mk);
+    if (w.length > 1) return 'i';
+    if (w === 'i' && lines && idx + 1 < lines.length) {          // "i." followed by "ii." is a roman list
+      var nx = lines[idx + 1].match(RE.list);
+      if (nx && markerWord(nx[2]) === 'ii') return 'i';
     }
-    i += 2;
-    while (i < lines.length && lines[i].trim() && lines[i].indexOf('|') !== -1) {
-      var cells = splitRow(lines[i]);
-      while (cells.length < head.length) cells.push('');
-      rows.push(cells.slice(0, head.length));
-      i++;
-    }
-    var pad = ind ? '    ' : '', w = ind ? '  ' : '';
-    var body = rows.map(function (r) { return row(r, 'td', pad); }).join('\n');
-    return { next: i, html: '<table>\n' + w + '<thead>\n' + row(head, 'th', pad) + '\n' + w + '</thead>\n' + w + '<tbody>\n' + body + (rows.length ? '\n' : '') + w + '</tbody>\n</table>' };
+    return 'a';
   }
+  function sameKind(kind, mk) {
+    if (kind === 'ul') return /^[-*+]$/.test(mk);
+    if (kind === '1') return /^\d/.test(mk);
+    var w = markerWord(mk);
+    if (/^\d/.test(mk) || /^[-*+]$/.test(mk)) return false;
+    return kind === 'i' ? ROMAN[w] !== undefined : (w.length === 1);
+  }
+  function markerNum(mk, kind) {
+    if (kind === '1') return parseInt(mk, 10);
+    var w = markerWord(mk);
+    return kind === 'i' ? (ROMAN[w] || 1) : (w.charCodeAt(0) - 96);
+  }
+  function letterOf(n) { return String.fromCharCode(96 + ((n - 1) % 26) + 1); }
+  function romanOf(n) { for (var k in ROMAN) if (ROMAN[k] === n) return k; return String(n); }
 
-  function parseList(lines, start, base, kb) {
+  function parseList(lines, start, base, kb, forceStart) {
     var first = lines[start].match(RE.list);
-    var ordered = /\d/.test(first[2][0]);
+    var kind = kindOf(first[2], lines, start), ordered = kind !== 'ul';
     var tag = ordered ? 'ol' : 'ul';
-    var startNum = ordered ? parseInt(first[2], 10) : 1;
-    var html = '<' + tag + (ordered && startNum !== 1 ? ' start="' + startNum + '"' : '') + '>\n', i = start;
+    var startNum = ordered ? (forceStart || markerNum(first[2], kind)) : 1, count = 0;
+    var html = '<' + tag + (kind === 'a' ? ' type="a"' : kind === 'i' ? ' type="i"' : '') +
+      (ordered && startNum !== 1 ? ' start="' + startNum + '"' : '') + '>\n', i = start;
     while (i < lines.length) {
       var m = lines[i].match(RE.list);
       if (!m && !lines[i].trim()) {            // blank line: keep going only if the same list continues
         var k = i;
         while (k < lines.length && !lines[k].trim()) k++;
         var nx = k < lines.length ? lines[k].match(RE.list) : null;
-        if (nx && nx[1].length === base && /\d/.test(nx[2][0]) === ordered) { i = k; m = nx; }
+        if (nx && nx[1].length === base && sameKind(kind, nx[2])) { i = k; m = nx; }
       }
-      if (!m || m[1].length !== base || /\d/.test(m[2][0]) !== ordered) break;
+      if (!m || m[1].length !== base || !sameKind(kind, m[2])) break;
       var item = cfg.listP ? '<p>' + inline(m[3], kb) + '</p>' : inline(m[3], kb);
       i++;
       while (i < lines.length) {
@@ -345,24 +592,19 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
         }
         var j = i;
         while (j < lines.length && !lines[j].trim()) j++;
-        if (j < lines.length && lines[j].search(/\S/) > base && isTableStart(lines, j)) {   // indented table belongs to this item
-          var tb = parseTable(lines, j);
-          item += '\n' + tb.html + '\n';
-          i = tb.next;
-          continue;
-        }
         if (j < lines.length && !RE.list.test(lines[j]) && lines[j].search(/\S/) > base && !RE.fence.test(lines[j])) {
-          item += cfg.listP ? '\n<p>' + inline(lines[j].trim(), kb) + '</p>' : '<br>' + inline(lines[j].trim(), kb);   // indented continuation
+          item += cfg.listP ? '\n<p>' + inline(lines[j].trim(), kb) + '</p>' : '<br>\n' + inline(lines[j].trim(), kb);   // indented continuation
           i = j + 1;
         } else break;
       }
       html += '<li>' + item + '</li>\n';
+      count++;
     }
-    return { html: html + '</' + tag + '>', next: i };
+    return { html: html + '</' + tag + '>', next: i, ordered: ordered, kind: kind, end: startNum + count };
   }
 
   function parseBlocks(text, kb) {
-    var lines = text.split('\n'), out = [], i = 0;
+    var lines = text.split('\n'), out = [], i = 0, lastOl = null;
     while (i < lines.length) {
       var line = lines[i], m;
       if (!line.trim()) {
@@ -397,13 +639,32 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
         continue;
       }
       if (isTableStart(lines, i)) {
-        var tb0 = parseTable(lines, i);
-        out.push(tb0.html); i = tb0.next;
+        var head = splitRow(lines[i]);
+        function cell(tag, txt) {
+          return '<' + tag + '>' + inline(txt, false) + '</' + tag + '>';
+        }
+        var t = '<table>\n<thead>\n<tr>' + head.map(function (h, k) { return cell('th', h, k); }).join('') + '</tr>\n</thead>\n<tbody>\n';
+        i += 2;
+        while (i < lines.length && lines[i].trim() && lines[i].indexOf('|') !== -1) {
+          var cells = splitRow(lines[i]);
+          while (cells.length < head.length) cells.push('');
+          t += '<tr>' + cells.slice(0, head.length).map(function (c, k) { return cell('td', c, k); }).join('') + '</tr>\n';
+          i++;
+        }
+        out.push(t + '</tbody>\n</table>');
         continue;
       }
       if ((m = line.match(RE.list))) {
-        var res = parseList(lines, i, m[1].length, kb);
+        // a table between two numbered items must not restart the numbering at 1
+        var force = 0;
+        if (lastOl && /\d/.test(m[2][0]) && parseInt(m[2], 10) === 1 && out.length > lastOl.idx + 1) {
+          var onlyTables = true;
+          for (var ti = lastOl.idx + 1; ti < out.length; ti++) if (out[ti].indexOf('<table') !== 0) onlyTables = false;
+          if (onlyTables) force = lastOl.next;
+        }
+        var res = parseList(lines, i, m[1].length, kb, force);
         out.push(res.html); i = res.next;
+        lastOl = res.kind === '1' ? { next: res.end, idx: out.length - 1 } : null;
         continue;
       }
       var level = 0, p = [];
@@ -422,8 +683,23 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
     return out.join('\n');
   }
 
+  // Input that already contains <p>...</p> (or <h2>...</h2>) is read as paragraphs, so the tags are not shown as text.
+  function readHtmlBlocks(t) {
+    if (!/<\/?p[\s>]/i.test(t)) return t;
+    return t.split(/(^(?:`{3,}|~{3,})[^\n]*\n[\s\S]*?\n(?:`{3,}|~{3,})[ \t]*$)/m).map(function (seg, i) {
+      if (i % 2) return seg;                                   // leave fenced code untouched
+      return seg
+        .replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, function (_, n, x) {
+          return '\n\n' + new Array(+n + 1).join('#') + ' ' + x.replace(/\s+/g, ' ').trim() + '\n\n';
+        })
+        .replace(/<\/p>\s*<p[^>]*>/gi, '\n\n')
+        .replace(/<\/?p[^>]*>/gi, '\n\n')
+        .replace(/<br\s*\/?>/gi, '  \n');
+    }).join('');
+  }
+
   function convert(md, kb) {
-    var text = md.replace(/\r\n?/g, '\n').replace(/\t/g, '    ');
+    var text = readHtmlBlocks(md.replace(/\r\n?/g, '\n')).replace(/\t/g, '    ');
     return parseBlocks(text, kb);
   }
 
@@ -432,13 +708,13 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
     ':root{color-scheme:light dark}' +
     'body{max-width:760px;margin:2rem auto;padding:0 1.25rem;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1b2430;background:#fff}' +
     'h1,h2,h3,h4,h5,h6{line-height:1.25;margin:1.6em 0 .5em}h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.2rem}' +
-    'a{color:#0f6e6e}blockquote{margin:1em 0;padding:.25em 1em;border-left:4px solid #0f6e6e;background:rgba(15,110,110,.08)}' +
+    'a{color:#12337a}blockquote{margin:1em 0;padding:.25em 1em;border-left:4px solid #c9a227;background:rgba(201,162,39,.1)}' +
     'code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:rgba(120,130,145,.18);padding:.1em .35em;border-radius:4px}' +
     'pre{background:#101820;color:#d7e3ee;padding:1em;border-radius:8px;overflow:auto}pre code{background:none;padding:0;color:inherit}' +
     'table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}' +
-    'th,td{border:1px solid #cdd5df;padding:.5em .75em;text-align:left}th{background:rgba(120,130,145,.15)}' +
+    'th,td{border:1px solid #cdd5df;padding:.5em .75em;text-align:left}th{background:rgba(10,35,88,.08)}' +
     'img{max-width:100%}hr{border:0;border-top:1px solid #cdd5df;margin:2em 0}' +
-    '@media (prefers-color-scheme:dark){body{background:#12171e;color:#e6ebf2}a{color:#4cc2b8}th,td,hr{border-color:#2f3b4a}}';
+    '@media (prefers-color-scheme:dark){body{background:#12171e;color:#e6ebf2}a{color:#d4ae35}th,td,hr{border-color:#2f3b4a}}';
 
   function fullDocument(body) {
     var m = body.match(/<h1>(.*?)<\/h1>/);
@@ -629,21 +905,6 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
     return lead + rest;
   }
 
-  // Works out the nesting depth of a list item from its indent and its type.
-  // Bullets that sit at the same indent as the numbered item above them are children of that item.
-  function placeList(st, left, kind) {
-    var TOL = 150, top;
-    while (st.length && st[st.length - 1].left - left > TOL) st.pop();
-    top = st[st.length - 1];
-    if (!top) { st.push({ left: left, kind: kind }); return 0; }
-    if (left - top.left > TOL) { st.push({ left: left, kind: kind }); return st.length - 1; }
-    if (top.kind === kind) return st.length - 1;
-    if (top.kind === 'num' && kind === 'bullet') { st.push({ left: left, kind: kind }); return st.length - 1; }
-    if (top.kind === 'bullet' && st.length > 1 && Math.abs(st[st.length - 2].left - left) <= TOL) { st.pop(); st[st.length - 1].kind = kind; return st.length - 1; }
-    top.kind = kind;
-    return st.length - 1;
-  }
-
   function paragraphMd(p, ctx) {
     var pPr = child(p, 'pPr'), styleId = '', numPr = null, pLeft = null;
     if (pPr) { var ps = child(pPr, 'pStyle'); styleId = ps ? ps.getAttribute('w:val') : ''; numPr = child(pPr, 'numPr');
@@ -667,15 +928,15 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
           off += len;
         });
         ctx.tableGap = false;
-        var isNum = /^\d/.test(tm[1]), ts = ctx.stack, tl;
-        if (isNum) { var b0 = ts.length ? ts[0].left : 0; ts.length = 0; ts.push({ left: b0, kind: 'num' }); tl = 0; }
-        else if (!ts.length) { ts.push({ left: 0, kind: 'other' }); tl = 0; }
-        else if (ts.length === 1) { ts.push({ left: ts[0].left + 720, kind: 'bullet' }); tl = 1; }
+        var isNum = /^\d/.test(tm[1]), tw = tm[1].replace(/[.)]/g, '').toLowerCase(), isLet = !isNum && /^[a-z]$/.test(tw) && !/^[\u2022\u25cf\u25aa\u25e6\u25cb\u25a0\u25a1\u2013\u2014-]$/.test(tm[1]), isRom = !isNum && tw.length > 1 && /^[a-z]+$/.test(tw), ts = ctx.stack, tl;
+        if (isNum) { var b0 = ts.length ? ts[0] : 0; ts.length = 0; ts.push(b0); tl = 0; }
+        else if (!ts.length) { ts.push(0); tl = 0; }
+        else if (ts.length === 1) { ts.push(ts[0] + 720); tl = 1; }
         else tl = ts.length - 1;
         if (ctx.cnt.length > tl + 1) ctx.cnt.length = tl + 1;
-        ctx.cnt[tl] = isNum ? (ctx.cnt[tl] === undefined ? parseInt(tm[1], 10) : ctx.cnt[tl] + 1) : 0;
+        ctx.cnt[tl] = isNum ? (ctx.cnt[tl] === undefined ? parseInt(tm[1], 10) : ctx.cnt[tl] + 1) : (isLet ? tw.charCodeAt(0) - 96 : 0);
         var itemTxt = renderRuns(runs, false).trim();
-        if (itemTxt) return { kind: 'block', list: true, left: pLeft !== null ? pLeft : 0, md: new Array(tl * 4 + 1).join(' ') + (isNum ? ctx.cnt[tl] + '. ' : '- ') + itemTxt };
+        if (itemTxt) return { kind: 'block', list: true, md: new Array(tl * 4 + 1).join(' ') + (isNum ? ctx.cnt[tl] + '. ' : (isLet || isRom) ? tw + '. ' : '- ') + itemTxt };
       }
     }
     if (level) {
@@ -689,18 +950,26 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
         // Word pasted from the web gives every item its own list, so the nesting depth is read from the indent.
         var info = ctx.numFmt(numId, ilvl);
         var left = pLeft !== null ? pLeft : (info.left != null ? info.left : ilvl * 720);
-        var level = placeList(ctx.stack, left, info.fmt === 'decimal' ? 'num' : info.fmt === 'bullet' ? 'bullet' : 'other');
+        var st = ctx.stack;
+        while (st.length && st[st.length - 1] - left > 150) st.pop();
+        if (!st.length || left - st[st.length - 1] > 150) st.push(left);
+        var level = st.length - 1;
         // a table in the middle of a list does not restart the numbering (same Word list = keep counting)
-        if (ctx.tableGap) { if (ctx.lastNumId !== numId) ctx.cnt = []; ctx.tableGap = false; }
+        if (ctx.tableGap) { if (ctx.lastNumId !== numId && !(ctx.lastOrdered && level === 0)) ctx.cnt = []; ctx.tableGap = false; }
         ctx.lastNumId = numId;
         if (ctx.cnt.length > level + 1) ctx.cnt.length = level + 1;
         ctx.cnt[level] = ctx.cnt[level] === undefined ? info.start : ctx.cnt[level] + 1;
         // top level: numbered unless bullet; nested levels: bullets unless truly decimal (a., b., i. become bullets)
-        var ordered = level === 0 ? !(info.fmt === 'bullet' || info.fmt === 'none') : info.fmt === 'decimal';
-        return { kind: 'block', list: true, left: left, md: new Array(level * 4 + 1).join(' ') + (ordered ? ctx.cnt[level] + '. ' : '- ') + renderRuns(runs, false).trim() };
+        var fk = (info.fmt === 'decimal' || info.fmt === 'decimalZero') ? '1' : info.fmt === 'lowerLetter' ? 'a' :
+          info.fmt === 'lowerRoman' ? 'i' : (info.fmt === 'bullet' || info.fmt === 'none') ? 'ul' : (level === 0 ? '1' : 'ul');
+        var ordered = fk === '1';
+        var mk = fk === '1' ? ctx.cnt[level] + '. ' : fk === 'a' ? letterOf(ctx.cnt[level]) + '. ' :
+          fk === 'i' ? romanOf(ctx.cnt[level]) + '. ' : '- ';
+        ctx.lastOrdered = ordered && level === 0;
+        return { kind: 'block', list: true, md: new Array(level * 4 + 1).join(' ') + mk + renderRuns(runs, false).trim() };
       }
     }
-    return { kind: 'block', indent: pLeft, md: escStart(renderRuns(runs, true).replace(/\s+$/, '')) };
+    return { kind: 'block', indent: pLeft || 0, md: escStart(renderRuns(runs, true).replace(/\s+$/, '')) };
   }
 
   function tableMd(tbl, ctx) {
@@ -745,34 +1014,28 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
     if (!body) throw new Error('This document has no content.');
 
     var blocks = [], pend = 0;
-    function add(md, isList, left) {
+    function add(md, isList) {
       var prev = blocks[blocks.length - 1];
-      var sep = !prev ? '' : (isList && prev.list && !pend && !prev.noJoin ? '\n' : '\n\n' + new Array(pend + 1).join('\n'));
-      blocks.push({ sep: sep, md: md, list: !!isList, left: left, ind: (md.match(/^ */) || [''])[0].length });
+      var sep = !prev ? '' : (isList && prev.list && !pend ? '\n' : '\n\n' + new Array(pend + 1).join('\n'));
+      blocks.push({ sep: sep, md: md, list: !!isList, ind: (md.match(/^ */) || [''])[0].length });
       pend = 0;
     }
     function handle(el) {
       if (el.localName === 'p') {
         var r = paragraphMd(el, ctx), last = blocks[blocks.length - 1];
         if (r.kind === 'empty') pend++;
-        else if (!r.list && typeof r.indent === 'number' && last && last.list && typeof last.left === 'number' && !pend &&
-                 r.indent >= last.left - 510 && !/^\*\*.*\*\*$/.test(r.md.trim())) {
+        else if (!r.list && r.indent > 0 && last && last.list && !pend) {
           // an indented line straight after a list item belongs to that item
           var more = r.md.replace(/ {2}\n/g, ' ').trim();
           if (/[.?!:;]\s*$/.test(last.md)) last.md += '\n' + new Array(last.ind + 5).join(' ') + more;  // its own paragraph inside the item (question / answer)
           else last.md += ' ' + more;                                                                    // the sentence continues
         } else {
           if (!r.list) { ctx.stack = []; ctx.cnt = []; }
-          add(r.md, r.list, r.left);
+          add(r.md, r.list);
         }
       } else if (el.localName === 'tbl') {
-        var t = tableMd(el, ctx), last2 = blocks[blocks.length - 1], tp = child(el, 'tblPr'), ti = tp ? child(tp, 'tblInd') : null;
-        if (t && last2 && last2.list && ti && +ti.getAttribute('w:w') >= 200) {
-          // an indented table sits inside the list item above it, and the numbering carries on after it
-          var tpad = new Array(last2.ind + 5).join(' ');
-          last2.md += '\n\n' + t.split('\n').map(function (l) { return tpad + l; }).join('\n');
-          last2.noJoin = true; pend = 0;
-        } else if (t) { ctx.stack = []; ctx.tableGap = true; add(t, false); }
+        var t = tableMd(el, ctx);
+        if (t) { ctx.stack = []; ctx.tableGap = true; add(t, false); }
       } else if (el.localName === 'sdt') {
         var c = child(el, 'sdtContent');
         if (c) kids(c).forEach(handle);
@@ -785,11 +1048,102 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
   /* ---------- UI ---------- */
   var $ = function (id) { return document.getElementById(id); };
   var input = $('input'), code = $('code'), preview = $('preview');
-  var optFull = $('optFull'), optBreaks = $('optBreaks');
-  var optFmt = $('optFmt'), optLinks = $('optLinks'), optListP = $('optListP'), optAuto = $('optAuto'), optTblIndent = $('optTblIndent'), preset = $('preset');
+  var optFull = $('optFull'), optBreaks = $('optBreaks'), optStyle = $('optStyle'), optIndex = $('optIndex');
+  var optFmt = $('optFmt'), optLinks = $('optLinks'), optListP = $('optListP'), optAuto = $('optAuto');
+  // WI style: each block is indented on its own lines, with a spacer paragraph around headings
+  function wealthFormat(html) {
+    var tpl = document.createElement('template'); tpl.innerHTML = html;
+    var SP = '<p>\n    &nbsp;\n</p>', items = [], out = [];
+    Array.prototype.forEach.call(tpl.content.childNodes, function (n) {
+      if (n.nodeType !== 1) return;
+      var tag = n.tagName.toLowerCase();
+      if (tag === 'p' || /^h[1-6]$/.test(tag)) {
+        var inner = n.innerHTML.trim().replace(/(<[^>]*>)|(\w)'(?=\w)/g, function (m, t, c) { return t || c + '\u2019'; });
+        items.push({ k: tag === 'p' ? 'p' : 'h', s: '<' + tag + (n.id ? ' id="' + n.id + '"' : '') + '>\n    ' + inner.replace(/\n\s*/g, '\n    ') + '\n</' + tag + '>' });
+      } else items.push({ k: 'raw', s: n.outerHTML });
+    });
+    items.forEach(function (it, i) {
+      if (it.k === 'h' && out.length && out[out.length - 1] !== SP) out.push(SP);
+      out.push(it.s);
+      var nx = items[i + 1];
+      if (it.k === 'h' && nx && nx.s !== SP) out.push(SP);
+    });
+    return out.join('\n');
+  }
+// WI input: plain text pasted from Word/Docs. Each line becomes its own paragraph,
+  // and a short standalone line without end punctuation becomes a heading.
+  function wealthPrep(t) {
+    var L = t.replace(/\r\n?/g, '\n').split('\n').map(function (l) { return l.trim() ? l : ''; }), out = [], fence = false, last = -1;
+    var plain = function (l) { return !!l && !/^\s*(#{1,6}\s|[-*+]\s|\d{1,3}[.)]\s|>|\||<|`{3}|~{3})/.test(l); };
+    L.forEach(function (l, i) { if (l) last = i; });
+    L.forEach(function (l, i) {
+      if (/^\s*(`{3,}|~{3,})/.test(l)) { fence = !fence; out.push(l); return; }
+      if (fence || !l) { out.push(l); return; }
+      var s = l.trim();
+      if (plain(l) && (i === 0 || !L[i - 1]) && i < last && L[i + 1] === '' && s.length <= 90 && s.split(/\s+/).length <= 14 && !/[.!?:;,)\]"'\u201d\u2019]$/.test(s)) { out.push('## ' + s); return; }
+      if (plain(l) && i > 0 && plain(L[i - 1])) out.push('');
+      out.push(l);
+    });
+    return out.join('\n');
+  }
+
+  // Index: gives every heading an id and puts a linked list of them at the top
+  function addIndex(html, spacer) {
+    var tpl = document.createElement('template'); tpl.innerHTML = html;
+    var hs = tpl.content.querySelectorAll('h1,h2,h3,h4,h5,h6'), used = {}, items = [];
+    hs.forEach(function (h) {
+      var label = h.textContent.replace(/\s+/g, ' ').trim();
+      if (!label) return;
+      var base = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section', id = base, n = 2;
+      while (used[id]) id = base + '-' + n++;
+      used[id] = 1; h.id = id;
+      var a = document.createElement('a'); a.href = '#' + id; a.textContent = label;
+      items.push('<li>' + a.outerHTML + '</li>');
+    });
+    if (!items.length) return html;
+    return '<p><strong>Index</strong></p>\n<ul>\n' + items.join('\n') + '\n</ul>\n' + (spacer ? '<p>&nbsp;</p>\n' : '') + tpl.innerHTML;
+  }
+
+  /* ---------- Reading time and counts (visible text only, no Markdown or HTML tags) ---------- */
+  var statText = '';
+  function visibleText(html) {
+    var tpl = document.createElement('template');
+    tpl.innerHTML = html.replace(/<\/(p|h[1-6]|li|td|th|pre|blockquote)>|<br\s*\/?>/gi, '$& ');
+    return tpl.content.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function showTime(id, words, wpm) {
+    var t = Math.ceil(words * 60 / wpm), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60;
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    $(id).textContent = h ? h + ':' + two(m) + ':' + two(sec) : m + ':' + two(sec);
+    $(id + 'Unit').textContent = h ? 'hrs:mins:secs' : 'mins:secs';
+  }
+  function updateStats() {
+    var words = statText.split(' ').filter(function (w) { return /[\p{L}\p{N}]/u.test(w); }).length;
+    $('stWords').textContent = words.toLocaleString();
+    $('stChars').textContent = Array.from(statText).length.toLocaleString();
+    showTime('stAloud', words, +$('wpmAloud').value);
+    showTime('stRead', words, +$('wpmRead').value);
+  }
+  function setSpeed(id) {
+    var v = $(id).value;
+    $(id + 'Out').textContent = v;
+    document.querySelectorAll('[data-for="' + id + '"] button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v); });
+    updateStats();
+  }
+  ['wpmAloud', 'wpmRead'].forEach(function (id) {
+    $(id).addEventListener('input', function () { setSpeed(id); });
+    document.querySelector('[data-for="' + id + '"]').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) { $(id).value = b.dataset.v; setSpeed(id); }
+    });
+  });
+
   function bodyHtml() {
-    cfg.fmt = optFmt.checked; cfg.links = optLinks.checked; cfg.listP = optListP.checked; cfg.autoLink = optAuto.checked; cfg.tableIndent = optTblIndent.checked;
-    return convert(input.value, optBreaks.checked);
+    cfg.fmt = optFmt.checked; cfg.links = optLinks.checked; cfg.listP = optListP.checked; cfg.autoLink = optAuto.checked;
+    var wealth = optStyle.value === 'wealth', b = convert(wealth ? wealthPrep(input.value) : input.value, optBreaks.checked);
+    statText = visibleText(b);                 // counted before the index, so headings are not counted twice
+    if (optIndex.checked) b = addIndex(b, wealth);
+    return wealth ? wealthFormat(b) : b;
   }
   var current = '', timer, fileLabel = '';
 
@@ -797,6 +1151,7 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
     var body = bodyHtml();
     current = optFull.checked ? fullDocument(body) : body;
     code.value = current;
+    updateStats();
     preview.srcdoc = previewDocument(body || '<p style="opacity:.6">Your preview will appear here.</p>');
     $('inMeta').textContent = (fileLabel ? fileLabel + ' \u00b7 ' : '') + input.value.length.toLocaleString() + ' characters';
     $('outMeta').textContent = current.length.toLocaleString() + ' characters';
@@ -821,14 +1176,14 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
   input.addEventListener('input', schedule);
   optFull.addEventListener('change', render);
   optBreaks.addEventListener('change', render);
-  [optFmt, optLinks, optListP, optAuto, optTblIndent].forEach(function (o) { o.addEventListener('change', render); });
-  preset.addEventListener('change', function () {
-    var promo = preset.value === 'promo';       // promo terms: plain text, simple <li> items, no links
-    optFmt.checked = !promo; optLinks.checked = !promo; optListP.checked = false; optAuto.checked = false; optTblIndent.checked = false;
+  optIndex.addEventListener('change', render);
+  optStyle.addEventListener('change', function () {
+    if (isSample(input.value) || !input.value.trim()) input.value = pick(listFor(optStyle.value));
     render();
   });
+  [optFmt, optLinks, optListP, optAuto].forEach(function (o) { o.addEventListener('change', render); });
 
-  $('btnSample').addEventListener('click', function () { input.value = SAMPLE; fileLabel = ''; render(); toast('Sample loaded'); });
+  $('btnSample').addEventListener('click', function () { input.value = pick(listFor(optStyle.value), input.value); fileLabel = ''; render(); toast('Sample loaded'); });
   $('btnClear').addEventListener('click', function () { input.value = ''; fileLabel = ''; render(); input.focus(); });
 
   $('btnCopy').addEventListener('click', function () {
@@ -890,7 +1245,400 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
   window.addEventListener('drop', function (e) { e.preventDefault(); inPane.classList.remove('drag'); });
   inPane.addEventListener('drop', function (e) { handleFile(e.dataTransfer.files[0]); });
 
-  input.value = SAMPLE;
+/* ---------- Formatting toolbar (writes Markdown into the input) ---------- */
+  var tb = $('toolbar'), dlg = $('dlg'), dlgIn = $('dlgIn'), dlgAlt = $('dlgAlt'), charBox = $('chars'), dlgMode = null, saved = [0, 0];
+
+  function put(text, from, to, a, b) {          // replace input[from..to]; keeps the native undo stack
+    var old = input.value, want = old.slice(0, from) + text + old.slice(to);
+    input.focus(); input.setSelectionRange(from, to);
+    try { if (text) document.execCommand('insertText', false, text); else document.execCommand('delete'); } catch (e) {}
+    if (input.value !== want) { input.value = want; input.dispatchEvent(new Event('input', { bubbles: true })); }
+    input.setSelectionRange(from + (a == null ? text.length : a), from + (b == null ? text.length : b));
+    syncBlock();
+  }
+  function wrap(mk, ph) {
+    var v = input.value, s = input.selectionStart, e = input.selectionEnd, n = mk.length;
+    if (s >= n && v.slice(s - n, s) === mk && v.slice(e, e + n) === mk && !(mk === '*' && (v[s - 2] === '*' || v[e + 1] === '*'))) {
+      put(v.slice(s, e), s - n, e + n, 0, e - s); return;
+    }
+    var t = v.slice(s, e) || ph;
+    put(mk + t + mk, s, e, n, n + t.length);
+  }
+  function lineRange() {
+    var v = input.value, s = input.selectionStart, e = input.selectionEnd;
+    var a = s ? v.lastIndexOf('\n', s - 1) + 1 : 0;
+    if (e > s && v[e - 1] === '\n') e--;
+    var b = v.indexOf('\n', e); if (b < 0) b = v.length;
+    return { a: a, b: b, lines: v.slice(a, b).split('\n') };
+  }
+  function mapLines(fn) {
+    var r = lineRange(), out = fn(r.lines).join('\n');
+    put(out, r.a, r.b, 0, out.length);
+  }
+  function heading(n) {
+    mapLines(function (ls) { return ls.map(function (l) {
+      l = l.replace(/^\s{0,3}#{1,6}\s+/, '');
+      return n && l.trim() ? new Array(n + 1).join('#') + ' ' + l : l;
+    }); });
+  }
+  function list(kind) {
+    var re = kind === 'ul' ? /^\s*[-*+]\s+/ : /^\s*\d{1,3}[.)]\s+/;
+    mapLines(function (ls) {
+      var ne = ls.filter(function (l) { return l.trim(); });
+      if (!ne.length) return ls.map(function () { return kind === 'ul' ? '- ' : '1. '; });
+      var off = ne.every(function (l) { return re.test(l); }), n = 0;
+      return ls.map(function (l) {
+        if (!l.trim()) return l;
+        var ind = l.match(/^\s*/)[0], body = l.slice(ind.length).replace(/^(?:[-*+]|\d{1,3}[.)])\s+/, '');
+        if (off) return ind + body;
+        n++; return ind + (kind === 'ul' ? '- ' : n + '. ') + body;
+      });
+    });
+  }
+  function quote() {
+    mapLines(function (ls) {
+      var ne = ls.filter(function (l) { return l.trim(); });
+      var off = ne.length && ne.every(function (l) { return /^\s{0,3}>/.test(l); });
+      return ls.map(function (l) { return off ? l.replace(/^\s{0,3}>\s?/, '') : '> ' + l; });
+    });
+  }
+  function block(text, a, b) {
+    var v = input.value, s = input.selectionStart, e = input.selectionEnd, pre = v.slice(0, s), post = v.slice(e);
+    var before = !pre ? '' : /\n\n$/.test(pre) ? '' : /\n$/.test(pre) ? '\n' : '\n\n';
+    var after = !post ? '\n' : /^\n\n/.test(post) ? '' : /^\n/.test(post) ? '\n' : '\n\n';
+    put(before + text + after, s, e, before.length + (a == null ? text.length : a), before.length + (b == null ? text.length : b));
+  }
+  function codeBlock() {
+    var sel = input.value.slice(input.selectionStart, input.selectionEnd), body = sel || 'code';
+    block('```\n' + body + '\n```', 4, 4 + body.length);
+  }
+  function table() {
+    block('| Column 1 | Column 2 | Column 3 |\n|----------|----------|----------|\n| Cell | Cell | Cell |\n| Cell | Cell | Cell |', 2, 10);
+  }
+
+  function openDlg(mode) {
+    saved = [input.selectionStart, input.selectionEnd]; dlgMode = mode;
+    dlgIn.value = ''; dlgAlt.value = ''; dlgAlt.hidden = mode !== 'img';
+    dlgIn.placeholder = mode === 'img' ? 'Image URL, e.g. https://example.com/photo.jpg' : 'Link URL, e.g. https://example.com';
+    dlg.classList.add('show'); dlgIn.focus();
+  }
+  function closeDlg() { dlg.classList.remove('show'); input.focus(); input.setSelectionRange(saved[0], saved[1]); }
+  function commitDlg() {
+    var u = dlgIn.value.trim().replace(/\s/g, '%20').replace(/\)/g, '%29');
+    if (!u) { dlgIn.focus(); return; }
+    if (!/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(u)) u = 'https://' + u;
+    var sel = input.value.slice(saved[0], saved[1]), txt;
+    if (dlgMode === 'img') txt = '![' + (dlgAlt.value.trim() || sel || 'image').replace(/[\[\]]/g, '') + '](' + u + ')';
+    else txt = '[' + (sel || u).replace(/[\[\]]/g, '') + '](' + u + ')';
+    dlg.classList.remove('show');
+    put(txt, saved[0], saved[1]);
+  }
+  $('dlgOk').addEventListener('click', commitDlg);
+  $('dlgNo').addEventListener('click', closeDlg);
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); commitDlg(); }
+    if (e.key === 'Escape') closeDlg();
+  });
+
+  '\u00a9\u00ae\u2122\u00b0\u00b1\u00d7\u00f7\u2260\u2264\u2265\u221e\u2026\u2014\u2013\u00ab\u00bb\u20ac\u00a3\u00a5\u00a2\u00a7\u00b6\u2022\u03b1\u03b2\u03c0\u03a9\u00b5\u2192\u2190\u2665'.split('').forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = c; b.setAttribute('aria-label', 'Insert ' + c);
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function () { put(c, input.selectionStart, input.selectionEnd); });
+    charBox.appendChild(b);
+  });
+
+  var ACT = {
+    bold: function () { wrap('**', 'bold text'); },
+    italic: function () { wrap('*', 'italic text'); },
+    strike: function () { wrap('~~', 'text'); },
+    code: function () { wrap('`', 'code'); },
+    ul: function () { list('ul'); }, ol: function () { list('ol'); },
+    indent: function () { mapLines(function (ls) { return ls.map(function (l) { return l.trim() ? '  ' + l : l; }); }); },
+    outdent: function () { mapLines(function (ls) { return ls.map(function (l) { return l.replace(/^( {1,2}|\t)/, ''); }); }); },
+    link: function () { openDlg('link'); }, img: function () { openDlg('img'); },
+    quote: quote, table: table, codeblock: codeBlock,
+    hr: function () { block('---'); },
+    chars: function () { charBox.classList.toggle('show'); },
+    undo: function () { input.focus(); document.execCommand('undo'); },
+    redo: function () { input.focus(); document.execCommand('redo'); }
+  };
+  tb.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
+  tb.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (b) ACT[b.dataset.act]();
+  });
+  $('blk').addEventListener('change', function () { heading(this.value === 'p' ? 0 : +this.value.slice(1)); });
+
+  function syncBlock() {
+    var m = lineRange().lines[0].match(/^\s{0,3}(#{1,6})\s/);
+    $('blk').value = m && m[1].length <= 4 ? 'h' + m[1].length : 'p';
+  }
+  ['keyup', 'click', 'focus'].forEach(function (ev) { input.addEventListener(ev, syncBlock); });
+  input.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
+    var k = e.key.toLowerCase(), f = { b: 'bold', i: 'italic', k: 'link' }[k];
+    if (f) { e.preventDefault(); ACT[f](); }
+  });
+
+  /* ---------- Compare two texts or web pages ---------- */
+  var cmpDlg = $('cmpDlg');
+  function cmpSync(k) {
+    var url = $('cmpMode' + k).value === 'url';
+    $('cmpUrl' + k).hidden = !url;
+    $('cmpText' + k).hidden = url;
+    if (k === 'A') $('cmpUse').hidden = url;
+  }
+  ['A', 'B'].forEach(function (k) { $('cmpMode' + k).addEventListener('change', function () { cmpSync(k); }); });
+  $('btnCompare').addEventListener('click', function () { cmpDlg.showModal(); });
+  $('cmpClose').addEventListener('click', function () { cmpDlg.close(); });
+  $('cmpUse').addEventListener('click', function () { $('cmpTextA').value = statText; });
+
+  function pageText(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('script,style,noscript,nav,footer,header,aside,form,svg,iframe').forEach(function (n) { n.remove(); });
+    var root = doc.querySelector('article') || doc.querySelector('main') || doc.body;
+    return visibleText(root.innerHTML);
+  }
+  function fetchPage(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).catch(function () {
+      // Most sites block direct browser requests, so retry through a public relay.
+      return fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(url)).then(function (r) {
+        if (!r.ok) throw new Error('The page could not be loaded (' + r.status + ').');
+        return r.text();
+      });
+    }).then(pageText);
+  }
+  function getSide(k) {
+    if ($('cmpMode' + k).value === 'text') return Promise.resolve($('cmpText' + k).value);
+    var u = $('cmpUrl' + k).value.trim();
+    if (!/^https?:\/\//i.test(u)) return Promise.reject(new Error('Enter a full web address starting with http:// or https:// for ' + k + '.'));
+    return fetchPage(u);
+  }
+  function words(t) {
+    return (t.match(/\S+/g) || []).map(function (w) { return { raw: w, key: w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '') }; })
+      .filter(function (w) { return w.key; });
+  }
+  function grams(w, n) {
+    var out = [];
+    for (var i = 0; i + n <= w.length; i++) out.push(w.slice(i, i + n).map(function (x) { return x.key; }).join(' '));
+    return out;
+  }
+  function markAgainst(w, other, n) {
+    var set = {}, hit = new Array(w.length).fill(false), count = 0;
+    grams(other, n).forEach(function (g) { set[g] = 1; });
+    grams(w, n).forEach(function (g, i) {
+      if (set[g]) for (var j = i; j < i + n; j++) hit[j] = true;
+    });
+    hit.forEach(function (h) { if (h) count++; });
+    return { hit: hit, count: count };
+  }
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function paint(w, hit) {
+    var out = '', open = false;
+    w.forEach(function (x, i) {
+      if (hit[i] && !open) { out += '<mark>'; open = true; }
+      if (!hit[i] && open) { out = out.replace(/ $/, '') + '</mark> '; open = false; }
+      out += esc(x.raw) + ' ';
+    });
+    return out + (open ? '</mark>' : '');
+  }
+  $('cmpGo').addEventListener('click', function () {
+    var status = $('cmpStatus'), n = +$('cmpMin').value;
+    status.textContent = 'Comparing…';
+    $('cmpResult').hidden = true;
+    Promise.all([getSide('A'), getSide('B')]).then(function (t) {
+      var a = words(t[0]), b = words(t[1]);
+      if (!a.length || !b.length) throw new Error('Both sides need some text to compare.');
+      var ma = markAgainst(a, b, n), mb = markAgainst(b, a, n);
+      $('cmpPA').textContent = Math.round(ma.count / a.length * 100) + '%';
+      $('cmpPB').textContent = Math.round(mb.count / b.length * 100) + '%';
+      $('cmpW').textContent = ma.count.toLocaleString();
+      $('cmpOutA').innerHTML = paint(a, ma.hit);
+      $('cmpOutB').innerHTML = paint(b, mb.hit);
+      $('cmpResult').hidden = false;
+      status.textContent = a.length.toLocaleString() + ' words in A, ' + b.length.toLocaleString() + ' words in B.';
+    }).catch(function (e) {
+      status.textContent = e && e.message ? e.message : 'The page could not be loaded. Paste its text instead.';
+    });
+  });
+
+  /* ---------- HTML table generator ---------- */
+  var tgDlg = $('tgDlg'), tgData = [['', '', ''], ['', '', ''], ['', '', '']], tgAt = [0, 0];
+  var TG_MAX_ROWS = 1000, TG_MAX_COLS = 50;
+  function tesc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function tgStatus(m) { $('tgStatus').textContent = m || ''; }
+  function colName(i) { var n = ''; for (i++; i > 0; i = Math.floor((i - 1) / 26)) n = String.fromCharCode(65 + (i - 1) % 26) + n; return n; }
+
+  function parseDelim(text) {
+    text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var first = text.split('\n')[0], d = '\t';
+    if (first.indexOf('\t') < 0) d = (first.split(';').length > first.split(',').length) ? ';' : ',';
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch;
+      } else if (ch === '"' && cell === '') q = true;
+      else if (ch === d) { row.push(cell); cell = ''; }
+      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    row.push(cell); rows.push(row);
+    while (rows.length > 1 && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') rows.pop();
+    return rows;
+  }
+  function normalize(rows) {
+    var cut = rows.length > TG_MAX_ROWS || rows.some(function (r) { return r.length > TG_MAX_COLS; });
+    rows = rows.slice(0, TG_MAX_ROWS);
+    var w = Math.min(TG_MAX_COLS, Math.max(1, Math.max.apply(null, rows.map(function (r) { return r.length; }))));
+    if (cut) tgStatus('Large table trimmed to ' + TG_MAX_ROWS + ' rows and ' + TG_MAX_COLS + ' columns.');
+    return rows.map(function (r) { r = r.slice(0, w); while (r.length < w) r.push(''); return r; });
+  }
+
+  function tgRender(fr, fc) {
+    var h = '<tr><th class="rn"></th>';
+    tgData[0].forEach(function (_, c) { h += '<th scope="col">' + colName(c) + '</th>'; });
+    h += '</tr>';
+    tgData.forEach(function (row, r) {
+      h += '<tr><th class="rn" scope="row">' + (r + 1) + '</th>';
+      row.forEach(function (v, c) {
+        h += '<td><input data-r="' + r + '" data-c="' + c + '" aria-label="Row ' + (r + 1) + ', column ' + colName(c) + '" value="' + tesc(v).replace(/"/g, '&quot;') + '"></td>';
+      });
+      h += '</tr>';
+    });
+    $('tgGrid').innerHTML = h;
+    if (fr !== undefined) { var el = $('tgGrid').querySelector('[data-r="' + fr + '"][data-c="' + fc + '"]'); if (el) el.focus(); }
+    tgOutput();
+  }
+  function tgHtml() {
+    var rows = tgData, head = $('tgHead').checked, cap = $('tgCap').value.trim();
+    function tr(tag, r) { return '    <tr>\n' + r.map(function (v) { return '      <' + tag + '>' + tesc(v).replace(/\n/g, '<br>') + '</' + tag + '>\n'; }).join('') + '    </tr>\n'; }
+    var out = '<table' + ($('tgBorder').checked ? ' border="1"' : '') + '>\n';
+    if (cap) out += '  <caption>' + tesc(cap) + '</caption>\n';
+    if (head) {
+      out += '  <thead>\n' + tr('th', rows[0]) + '  </thead>\n';
+      if (rows.length > 1) out += '  <tbody>\n' + rows.slice(1).map(function (r) { return tr('td', r); }).join('') + '  </tbody>\n';
+    } else out += '  <tbody>\n' + rows.map(function (r) { return tr('td', r); }).join('') + '  </tbody>\n';
+    return out + '</table>\n';
+  }
+  function tgOutput() { $('tgOut').value = tgHtml(); }
+  function tgSet(rows) { tgData = normalize(rows); tgAt = [0, 0]; tgRender(); }
+
+  $('tgGrid').addEventListener('input', function (e) {
+    var t = e.target; if (t.dataset.r === undefined) return;
+    tgData[+t.dataset.r][+t.dataset.c] = t.value; tgOutput();
+  });
+  $('tgGrid').addEventListener('focusin', function (e) { var t = e.target; if (t.dataset.r !== undefined) tgAt = [+t.dataset.r, +t.dataset.c]; });
+  $('tgGrid').addEventListener('paste', function (e) {
+    var t = e.target, txt = (e.clipboardData || window.clipboardData).getData('text');
+    if (t.dataset.r === undefined || !/[\t\n]/.test(txt.replace(/\n$/, ''))) return;
+    e.preventDefault();
+    var r0 = +t.dataset.r, c0 = +t.dataset.c, rows = parseDelim(txt);
+    rows.forEach(function (row, i) {
+      while (tgData.length <= r0 + i && tgData.length < TG_MAX_ROWS) tgData.push(tgData[0].map(function () { return ''; }));
+      if (!tgData[r0 + i]) return;
+      row.forEach(function (v, j) {
+        if (c0 + j >= TG_MAX_COLS) return;
+        tgData.forEach(function (r) { while (r.length <= c0 + j) r.push(''); });
+        tgData[r0 + i][c0 + j] = v;
+      });
+    });
+    tgRender(r0, c0);
+  });
+  ['tgHead', 'tgBorder', 'tgCap'].forEach(function (id) { $(id).addEventListener('input', tgOutput); });
+
+  $('btnTable').addEventListener('click', function () { tgDlg.showModal(); tgRender(); });
+  $('tgClose').addEventListener('click', function () { tgDlg.close(); });
+  $('tgRowAdd').addEventListener('click', function () {
+    if (tgData.length >= TG_MAX_ROWS) return;
+    tgData.splice(tgAt[0] + 1, 0, tgData[0].map(function () { return ''; })); tgRender(tgAt[0] + 1, tgAt[1]);
+  });
+  $('tgRowDel').addEventListener('click', function () {
+    if (tgData.length < 2) return tgStatus('A table needs at least one row.');
+    tgData.splice(tgAt[0], 1); tgAt[0] = Math.min(tgAt[0], tgData.length - 1); tgRender(tgAt[0], tgAt[1]);
+  });
+  $('tgColAdd').addEventListener('click', function () {
+    if (tgData[0].length >= TG_MAX_COLS) return;
+    tgData.forEach(function (r) { r.splice(tgAt[1] + 1, 0, ''); }); tgRender(tgAt[0], tgAt[1] + 1);
+  });
+  $('tgColDel').addEventListener('click', function () {
+    if (tgData[0].length < 2) return tgStatus('A table needs at least one column.');
+    tgData.forEach(function (r) { r.splice(tgAt[1], 1); }); tgAt[1] = Math.min(tgAt[1], tgData[0].length - 1); tgRender(tgAt[0], tgAt[1]);
+  });
+  $('tgNew').addEventListener('click', function () { tgStatus(''); tgSet([['', '', ''], ['', '', ''], ['', '', '']]); });
+  $('tgExample').addEventListener('click', function () {
+    tgStatus(''); tgSet([['Lorem', 'Ipsum', 'Dolor'], ['Sit amet', '10.50', 'Yes'], ['Consectetur', '20.00', 'Yes'], ['Adipiscing', '30.25', 'No']]);
+  });
+  $('tgPasteBtn').addEventListener('click', function () { $('tgPaste').style.display = 'block'; $('tgPasteText').focus(); });
+  $('tgPasteCancel').addEventListener('click', function () { $('tgPaste').style.display = 'none'; });
+  $('tgApply').addEventListener('click', function () {
+    var t = $('tgPasteText').value;
+    if (!t.trim()) return tgStatus('Paste some table data first.');
+    tgStatus(''); tgSet(parseDelim(t)); $('tgPaste').style.display = 'none'; $('tgPasteText').value = '';
+  });
+
+  async function readXlsx(buf) {
+    var zip = readZip(buf), names = Object.keys(zip.files);
+    var sheet = zip.files['xl/worksheets/sheet1.xml'] ? 'xl/worksheets/sheet1.xml'
+      : names.filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); }).sort()[0];
+    if (!sheet) throw new Error('No worksheet found in this Excel file.');
+    var shared = [], sx = await zipText(zip, 'xl/sharedStrings.xml');
+    if (sx) Array.prototype.forEach.call(parseXml(sx).getElementsByTagName('si'), function (si) {
+      shared.push(Array.prototype.map.call(si.getElementsByTagName('t'), function (t) { return t.textContent; }).join(''));
+    });
+    var rows = [];
+    Array.prototype.forEach.call(parseXml(await zipText(zip, sheet)).getElementsByTagName('c'), function (c) {
+      var m = /^([A-Z]+)(\d+)$/.exec(c.getAttribute('r') || ''); if (!m) return;
+      var col = 0; m[1].split('').forEach(function (ch) { col = col * 26 + ch.charCodeAt(0) - 64; });
+      var r = +m[2] - 1, t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0], val = '';
+      if (t === 'inlineStr') val = Array.prototype.map.call(c.getElementsByTagName('t'), function (x) { return x.textContent; }).join('');
+      else if (v) val = t === 's' ? (shared[+v.textContent] || '') : v.textContent;
+      if (r >= TG_MAX_ROWS || col > TG_MAX_COLS) return;
+      while (rows.length <= r) rows.push([]);
+      rows[r][col - 1] = val;
+    });
+    return rows.map(function (r) { return Array.from(r, function (v) { return v === undefined ? '' : v; }); });
+  }
+  $('tgImport').addEventListener('click', function () { $('tgFile').click(); });
+  $('tgFile').addEventListener('change', async function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    try {
+      tgStatus('Reading ' + f.name + '…');
+      var ext = f.name.split('.').pop().toLowerCase(), rows;
+      if (ext === 'xls') throw new Error('Old .xls files are not supported. Save the file as .xlsx or CSV first.');
+      if (ext === 'xlsx') rows = await readXlsx(await f.arrayBuffer());
+      else rows = parseDelim(await f.text());
+      if (!rows.length) throw new Error('No data found in this file.');
+      tgStatus(''); tgSet(rows);
+      if (!$('tgStatus').textContent) tgStatus('Imported ' + f.name + '.');
+    } catch (e) { tgStatus(e.message || 'Could not read this file.'); }
+  });
+
+  $('tgCopy').addEventListener('click', function () {
+    var o = $('tgOut'); o.select();
+    var done = function () { tgStatus('HTML copied.'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(o.value).then(done, function () { document.execCommand('copy'); done(); });
+    else { document.execCommand('copy'); done(); }
+  });
+  $('tgAddDoc').addEventListener('click', function () {
+    var cl = function (v) { return v.replace(/\n/g, ' ').replace(/\|/g, '\\|'); };
+    var lines = tgData.map(function (r) { return '| ' + r.map(cl).join(' | ') + ' |'; });
+    lines.splice(1, 0, '| ' + tgData[0].map(function () { return '---'; }).join(' | ') + ' |');
+    input.value = (input.value.replace(/\s+$/, '') + '\n\n' + lines.join('\n') + '\n').replace(/^\n+/, '');
+    input.dispatchEvent(new Event('input')); tgDlg.close();
+  });
+  $('tgCsv').addEventListener('click', function () {
+    var csv = tgData.map(function (r) { return r.map(function (v) { return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv' })); a.download = 'table.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  // First load: a random sample from either style (the style dropdown follows it)
+  var first = pick(STD_SAMPLES.concat(WEALTH_SAMPLES));
+  optStyle.value = WEALTH_SAMPLES.indexOf(first) > -1 ? 'wealth' : 'std';
+  input.value = first;
   render();
 })();
 </script>
